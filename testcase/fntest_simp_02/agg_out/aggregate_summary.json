@@ -1,0 +1,139 @@
+{
+  "function": "main",
+  "class": "fntest_simp_02",
+  "source_file": "/home/zzh/Research/slicer4LLM/testcase/fntest_simp_02/fntest_simp_02.java",
+  "jar": "/home/zzh/Research/slicer4LLM/testcase/fntest_simp_02/fntest_simp_02.jar",
+  "range": [
+    11,
+    13
+  ],
+  "subtrees": [
+    {
+      "subtree": "subtree_0",
+      "seed_line": 11,
+      "seed_code": "public static void main(String[] args) {",
+      "hit_lines": [
+        2,
+        3,
+        6,
+        7,
+        8,
+        12,
+        13
+      ],
+      "tids": [
+        "1"
+      ],
+      "graph_nodes": {
+        "0": {
+          "label": "$stack1 = <java.lang.System",
+          "lineno": 12,
+          "tid": "1",
+          "method": "void main(java.lang.String[])"
+        },
+        "1": {
+          "label": "$stack2 = staticinvoke <fntest_simp_02",
+          "lineno": 12,
+          "tid": "1",
+          "method": "void main(java.lang.String[])"
+        },
+        "2": {
+          "label": "$stack2 = staticinvoke <fntest_simp_02",
+          "lineno": 6,
+          "tid": "1",
+          "method": "int f3()"
+        },
+        "3": {
+          "label": "return 1",
+          "lineno": 2,
+          "tid": "1",
+          "method": "int f1()"
+        },
+        "4": {
+          "label": "$stack3 = staticinvoke <fntest_simp_02",
+          "lineno": 7,
+          "tid": "1",
+          "method": "int f3()"
+        },
+        "5": {
+          "label": "return 2",
+          "lineno": 3,
+          "tid": "1",
+          "method": "int f2()"
+        },
+        "6": {
+          "label": "$stack4 = $stack2 + $stack3",
+          "lineno": 8,
+          "tid": "1",
+          "method": "int f3()"
+        },
+        "7": {
+          "label": "return $stack4",
+          "lineno": 8,
+          "tid": "1",
+          "method": "int f3()"
+        },
+        "8": {
+          "label": "virtualinvoke $stack1.<java.io.PrintStream",
+          "lineno": 12,
+          "tid": "1",
+          "method": "void main(java.lang.String[])"
+        },
+        "9": {
+          "label": "return",
+          "lineno": 13,
+          "tid": "1",
+          "method": "void main(java.lang.String[])"
+        }
+      },
+      "graph_edges": [
+        [
+          "0",
+          "1",
+          "FLOW_EDGE"
+        ],
+        [
+          "1",
+          "2",
+          "CALL_EDGE"
+        ],
+        [
+          "1",
+          "8",
+          "FLOW_EDGE"
+        ],
+        [
+          "2",
+          "3",
+          "CALL_EDGE"
+        ],
+        [
+          "2",
+          "4",
+          "FLOW_EDGE"
+        ],
+        [
+          "4",
+          "5",
+          "CALL_EDGE"
+        ],
+        [
+          "4",
+          "6",
+          "FLOW_EDGE"
+        ],
+        [
+          "6",
+          "7",
+          "FLOW_EDGE"
+        ],
+        [
+          "8",
+          "9",
+          "FLOW_EDGE"
+        ]
+      ],
+      "root_nodes": []
+    }
+  ]
+}

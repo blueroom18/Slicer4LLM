@@ -1,0 +1,106 @@
+{
+  "function": "f4",
+  "class": "fntest_simp_03",
+  "source_file": "/home/zzh/Research/slicer4LLM/testcase/fntest_simp_03/fntest_simp_03.java",
+  "jar": "/home/zzh/Research/slicer4LLM/testcase/fntest_simp_03/fntest_simp_03.jar",
+  "range": [
+    6,
+    12
+  ],
+  "subtrees": [
+    {
+      "subtree": "subtree_0",
+      "seed_line": 11,
+      "seed_code": "int e = c + 4;",
+      "hit_lines": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        12,
+        15,
+        16
+      ],
+      "tids": [
+        "1"
+      ],
+      "graph_nodes": {
+        "1": {
+          "label": "staticinvoke <fntest_simp_03",
+          "lineno": 7,
+          "tid": "1",
+          "method": "void f4()"
+        },
+        "3": {
+          "label": "staticinvoke <fntest_simp_03",
+          "lineno": 8,
+          "tid": "1",
+          "method": "void f4()"
+        },
+        "5": {
+          "label": "staticinvoke <fntest_simp_03",
+          "lineno": 9,
+          "tid": "1",
+          "method": "void f4()"
+        },
+        "7": {
+          "label": "return",
+          "lineno": 12,
+          "tid": "1",
+          "method": "void f4()"
+        }
+      },
+      "graph_edges": [],
+      "root_nodes": []
+    },
+    {
+      "subtree": "subtree_1",
+      "seed_line": 10,
+      "seed_code": "int d = a + b;",
+      "hit_lines": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        12,
+        15,
+        16
+      ],
+      "tids": [
+        "1"
+      ],
+      "graph_nodes": {
+        "1": {
+          "label": "staticinvoke <fntest_simp_03",
+          "lineno": 7,
+          "tid": "1",
+          "method": "void f4()"
+        },
+        "3": {
+          "label": "staticinvoke <fntest_simp_03",
+          "lineno": 8,
+          "tid": "1",
+          "method": "void f4()"
+        },
+        "5": {
+          "label": "staticinvoke <fntest_simp_03",
+          "lineno": 9,
+          "tid": "1",
+          "method": "void f4()"
+        },
+        "7": {
+          "label": "return",
+          "lineno": 12,
+          "tid": "1",
+          "method": "void f4()"
+        }
+      },
+      "graph_edges": [],
+      "root_nodes": []
+    }
+  ]
+}

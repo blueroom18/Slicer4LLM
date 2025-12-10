@@ -1,0 +1,20 @@
+digraph aggregated {
+  rankdir=LR;
+  root [label="f4()", shape=box, style=filled, fillcolor=lightgray];
+  subgraph cluster_0 {
+    label="subtree_0";
+    s0_1 [label="staticinvoke <fntest_simp_03\nline 7 tid 1", shape=ellipse];
+    s0_3 [label="staticinvoke <fntest_simp_03\nline 8 tid 1", shape=ellipse];
+    s0_5 [label="staticinvoke <fntest_simp_03\nline 9 tid 1", shape=ellipse];
+    s0_7 [label="return\nline 12 tid 1", shape=ellipse];
+  }
+  root -> s0_1 [label="subtree_0"]; 
+  subgraph cluster_1 {
+    label="subtree_1";
+    s1_1 [label="staticinvoke <fntest_simp_03\nline 7 tid 1", shape=ellipse];
+    s1_3 [label="staticinvoke <fntest_simp_03\nline 8 tid 1", shape=ellipse];
+    s1_5 [label="staticinvoke <fntest_simp_03\nline 9 tid 1", shape=ellipse];
+    s1_7 [label="return\nline 12 tid 1", shape=ellipse];
+  }
+  root -> s1_1 [label="subtree_1"]; 
+}

@@ -1,0 +1,5 @@
+digraph aggregated {
+  root [label="main()", shape=box];
+  sub_0 [label="subtree_0\nline 11 TID 1", shape=ellipse];
+  root -> sub_0;
+}

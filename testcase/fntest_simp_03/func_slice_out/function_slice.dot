@@ -1,0 +1,51 @@
+digraph function_slice {
+  rankdir=LR;
+  root [label="f4", shape=box, style=filled, fillcolor=lightgray];
+  subgraph cluster_0 {
+    label="slice line 6";
+    s0_seed [label="line 6 (no nodes)", shape=box, style=dashed];
+  }
+  root -> s0_seed [label="slice_0"]; 
+  subgraph cluster_1 {
+    label="slice line 7";
+    s1_1 [label="staticinvoke <fntest_simp_03\nline 7", shape=ellipse];
+    s1_3 [label="staticinvoke <fntest_simp_03\nline 8", shape=ellipse];
+    s1_5 [label="staticinvoke <fntest_simp_03\nline 9", shape=ellipse];
+    s1_7 [label="return\nline 12", shape=ellipse];
+    s1_1 -> s1_3;
+    s1_3 -> s1_5;
+    s1_5 -> s1_7;
+  }
+  root -> s1_1 [label="slice_1"]; 
+  subgraph cluster_2 {
+    label="slice line 8";
+    s2_3 [label="staticinvoke <fntest_simp_03\nline 8", shape=ellipse];
+    s2_5 [label="staticinvoke <fntest_simp_03\nline 9", shape=ellipse];
+    s2_7 [label="return\nline 12", shape=ellipse];
+    s2_3 -> s2_5;
+    s2_5 -> s2_7;
+  }
+  root -> s2_3 [label="slice_2"]; 
+  subgraph cluster_3 {
+    label="slice line 9";
+    s3_5 [label="staticinvoke <fntest_simp_03\nline 9", shape=ellipse];
+    s3_7 [label="return\nline 12", shape=ellipse];
+    s3_5 -> s3_7;
+  }
+  root -> s3_5 [label="slice_3"]; 
+  subgraph cluster_4 {
+    label="slice line 10";
+    s4_seed [label="line 10 (no nodes)", shape=box, style=dashed];
+  }
+  root -> s4_seed [label="slice_4"]; 
+  subgraph cluster_5 {
+    label="slice line 11";
+    s5_seed [label="line 11 (no nodes)", shape=box, style=dashed];
+  }
+  root -> s5_seed [label="slice_5"]; 
+  subgraph cluster_6 {
+    label="slice line 12";
+    s6_7 [label="return\nline 12", shape=ellipse];
+  }
+  root -> s6_7 [label="slice_6"]; 
+}

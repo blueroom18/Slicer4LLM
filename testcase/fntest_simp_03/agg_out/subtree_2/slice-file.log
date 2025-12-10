@@ -1,0 +1,31 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer4LLM/Slicer4J/Slicer4J/target/slicer4j-jar-with-dependencies.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer4LLM/Slicer4J/Slicer4J/target/lib/slf4j-simple-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.SimpleLoggerFactory]
+[main] INFO Slicer - main (216): Started Slicer4J
+usage: java -jar Slicer4j/target/slicer4j-jar-with-dependencies.jar
+ -ctrl,--Control-only                 Track control dependence only
+ -d,--debug                           Enable debug
+ -data,--data-only                    Track data-flow dependence only
+ -f,--framework <arg>                 Path to folder with extra framework
+                                      methods
+ -fw,--forward-slice-position <arg>   starting statement for the forward
+                                      slice (for chopping)
+ -h,--help                            Display this help and exit
+ -j,--jar <arg>                       jar path
+ -lc,--logger-classes <arg>           logger classes jar
+ -m,--mode <arg>                      Tool mode: i for instrument, g to
+                                      produce the dynamic control flow
+                                      graph, s to slice
+ -noprint,--noprint                   Dont print slices
+ -o,--outDir <arg>                    Output directory
+ -once,--once                         Slice one step only
+ -sd,--stub-droid <arg>               Location of the StubDroid summaries
+ -sl,--static-log <arg>               Static-log file path
+ -sp,--slice-position <arg>           starting statement for the slice
+ -sv,--slice-variables <arg>          dash-joined list of starting
+                                      variables to slice from
+ -t,--trace <arg>                     Execution trace
+ -tw,--taint-wrapper <arg>            Location of the FlowDroid's
+                                      taint-wrapper list

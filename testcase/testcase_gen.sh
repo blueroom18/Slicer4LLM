@@ -51,13 +51,7 @@ cp "$SRC_REALPATH" "$TARGET_DIR/$SRC_BASENAME"
 # Create common subdirectories observed in existing testcases
 mkdir -p "$TARGET_DIR/build"
 mkdir -p "$TARGET_DIR/out"
-mkdir -p "$TARGET_DIR/out_fc_all"
-mkdir -p "$TARGET_DIR/out_fc"
-mkdir -p "$TARGET_DIR/out_slice_fc"
-mkdir -p "$TARGET_DIR/out_slice_no_fc"
-mkdir -p "$TARGET_DIR/out_fc_all_md2"
-mkdir -p "$TARGET_DIR/out_fc_all_nomd"
-mkdir -p "$TARGET_DIR/out_fc_all_row9"
+mkdir -p "$TARGET_DIR/agg_out"
 
 # Create a simple test.txt marker
 cat > "$TARGET_DIR/test.txt" <<EOF
@@ -86,4 +80,5 @@ if [ "$COMPILE_OK" -eq 1 ]; then
   echo "Compiled and jar created at: $TARGET_DIR/${NAME_NO_EXT}.jar" || true
 fi
 
+rm "$SRC_BASENAME"
 exit 0

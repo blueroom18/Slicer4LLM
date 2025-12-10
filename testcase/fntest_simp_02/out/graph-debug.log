@@ -1,11 +1,11 @@
 SLF4J: Class path contains multiple SLF4J bindings.
-SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer_temp/Slicer4J/Slicer4J/target/slicer4j-jar-with-dependencies.jar!/org/slf4j/impl/StaticLoggerBinder.class]
-SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer_temp/Slicer4J/Slicer4J/target/lib/slf4j-simple-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer4LLM/Slicer4J/Slicer4J/target/slicer4j-jar-with-dependencies.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer4LLM/Slicer4J/Slicer4J/target/lib/slf4j-simple-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
 SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
 SLF4J: Actual binding is of type [org.slf4j.impl.SimpleLoggerFactory]
 [main] INFO Slicer - main (216): Started Slicer4J
 [main] INFO Slicer - main (261): Reading trace
-[main] INFO Parser - expandTrace (102): Abs path for static-log /home/zzh/Research/slicer_temp/testcase/fntest_simp_02/out/static-log.log
+[main] INFO Parser - expandTrace (102): Abs path for static-log /home/zzh/Research/slicer4LLM/testcase/fntest_simp_02/out/static-log.log
 [main] INFO Parser - expandTrace (156): Done parsing
 [main] WARN Parser - readFile (66): Writing out trace file is disabled!
 [main] INFO Slicer - main (266): Started graph construction

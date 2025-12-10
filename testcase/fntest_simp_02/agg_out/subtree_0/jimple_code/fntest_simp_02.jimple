@@ -1,0 +1,54 @@
+public class fntest_simp_02 extends java.lang.Object
+{
+
+    public void <init>()
+    {
+        fntest_simp_02 l0;
+
+        l0 := @this: fntest_simp_02;
+
+        specialinvoke l0.<java.lang.Object: void <init>()>();
+
+        return;
+    }
+
+    public static int f1()
+    {
+        return 1;
+    }
+
+    public static int f2()
+    {
+        return 2;
+    }
+
+    public static int f3()
+    {
+        int $stack2, $stack3, $stack4;
+
+        $stack2 = staticinvoke <fntest_simp_02: int f1()>();
+
+        $stack3 = staticinvoke <fntest_simp_02: int f2()>();
+
+        $stack4 = $stack2 + $stack3;
+
+        return $stack4;
+    }
+
+    public static void main(java.lang.String[])
+    {
+        java.io.PrintStream $stack1;
+        int $stack2;
+        java.lang.String[] l0;
+
+        l0 := @parameter0: java.lang.String[];
+
+        $stack1 = <java.lang.System: java.io.PrintStream out>;
+
+        $stack2 = staticinvoke <fntest_simp_02: int f3()>();
+
+        virtualinvoke $stack1.<java.io.PrintStream: void println(int)>($stack2);
+
+        return;
+    }
+}

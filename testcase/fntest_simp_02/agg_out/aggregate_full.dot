@@ -1,0 +1,27 @@
+digraph aggregated {
+  rankdir=LR;
+  root [label="main()", shape=box, style=filled, fillcolor=lightgray];
+  subgraph cluster_0 {
+    label="subtree_0";
+    s0_0 [label="$stack1 = <java.lang.System\nline 12 tid 1", shape=ellipse];
+    s0_1 [label="$stack2 = staticinvoke <fntest_simp_02\nline 12 tid 1", shape=ellipse];
+    s0_2 [label="$stack2 = staticinvoke <fntest_simp_02\nline 6 tid 1", shape=ellipse];
+    s0_3 [label="return 1\nline 2 tid 1", shape=ellipse];
+    s0_4 [label="$stack3 = staticinvoke <fntest_simp_02\nline 7 tid 1", shape=ellipse];
+    s0_5 [label="return 2\nline 3 tid 1", shape=ellipse];
+    s0_6 [label="$stack4 = $stack2 + $stack3\nline 8 tid 1", shape=ellipse];
+    s0_7 [label="return $stack4\nline 8 tid 1", shape=ellipse];
+    s0_8 [label="virtualinvoke $stack1.<java.io.PrintStream\nline 12 tid 1", shape=ellipse];
+    s0_9 [label="return\nline 13 tid 1", shape=ellipse];
+    s0_0 -> s0_1 [label="FLOW_EDGE"]; 
+    s0_1 -> s0_2 [label="CALL_EDGE"]; 
+    s0_1 -> s0_8 [label="FLOW_EDGE"]; 
+    s0_2 -> s0_3 [label="CALL_EDGE"]; 
+    s0_2 -> s0_4 [label="FLOW_EDGE"]; 
+    s0_4 -> s0_5 [label="CALL_EDGE"]; 
+    s0_4 -> s0_6 [label="FLOW_EDGE"]; 
+    s0_6 -> s0_7 [label="FLOW_EDGE"]; 
+    s0_8 -> s0_9 [label="FLOW_EDGE"]; 
+  }
+  root -> s0_0 [label="subtree_0"]; 
+}

@@ -1,0 +1,2 @@
+ID, Method, Class, Line, Source, Var
+-1, void main(java.lang.String[]), fntest_simp_03, staticinvoke <fntest_simp_03: void f4()>(), 15, -1, (:7:-1)

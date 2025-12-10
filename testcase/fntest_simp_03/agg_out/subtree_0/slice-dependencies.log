@@ -1,0 +1,3 @@
+Slice:
+---------------------
+(fntest_simp_03:15)  staticinvoke <fntest_simp_03: void f4()>() <---- fntest_simp_03:12

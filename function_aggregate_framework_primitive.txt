@@ -1,0 +1,91 @@
+Input: CurrentJavaFile: [row]
+
+Step1: 
+locate the function where the row in
+fetch all the java code rows of this function and store them reversely in a heap fn_row_codes
+
+e.g.
+add.java
+1public class add{
+2   public static add(){
+3       int a = f1();
+4       int b = f2();
+5       System.out.println("We have an addition here.");
+6       return a + b;
+7   }
+8
+9   public static main(args){
+10      System,out.println(add);
+11  }
+12 }
+
+Heap:
+return a + b;
+System.out.println("We have an addition here.");
+int b = f2();
+int a = f1();
+
+Step3:
+construct a mapping IR_map, key is the IR code and value is the source java row code which generated the IR code in key
+e.g. c = a + b
+IR code: #stack1 = getValue(a)
+#stack2 = getValue(b)
+#stack3 = #stack1 + #stack2
+
+so we get the mapping
+#stack1 = getValue(a)   c = a + b
+#stack2 = getValue(b)   c = a + b
+#stack3 = #stack1 + #stack2 c = a + b
+
+P.A. if an IR code is generated from several source java code row, the value could be a set
+Actually, there exists the logic to geenrate IR code and sort them in a source java row, 
+you should use that logic in Slicer4J tool fristly(we could get temp product in the process of generating seed)
+
+Step4:
+while(heap is not empty){
+    get a java row code on the top of heap # in the example, first get "return a + b"
+    use Slicer4J with this row
+    e.g. 
+    python3 /home/zzh/Research/slicer4LLM/Slicer4J/scripts/slicer4j.py 
+-j /home/zzh/Research/slicer4LLM/testcase/add/fntest_simp_02.jar 
+-o /home/zzh/Research/slicer4LLM/testcase/add/workspace/subtree_[num] 
+# [num] is initially zero, it increases by one when the slicer runs once
+-b add:6
+-m "add"
+
+In the slicer part, we should add a supervision logic(just supervision, not to disturb the algorithm):
+when we get a seed and get into the graph, we start finding path as the Slicer4J do;
+when we get into a new node, we should verify that whether the IR_map[IR code] exists in the heap fn_row_codes
+if exists, remove the IR_map[IR code](This is a source java row code) from the heap and go on the logic
+} 
+
+Step5:
+Now we get k subtrees when the loop exits, all in home/zzh/Research/slicer4LLM/testcase/add/workspace/,
+from subtree_1 to subtree_k
+
+Now we add them in a new graph and construct a root code with the name of the funciton(e.g. add())
+
+We construct a edge from this new root node to every root node of k subtrees
+Now we get a completely connected graph
+return this graph  
+
+
+Risks:
+1. directly remove the source java row code just according to a IR code may be not a sound and correct thing
+2. Maybe consume more time.
+3. every node in the graph should contain exactly one IR code?
+
+IR 映射获取方式：现有 Slicer4J 输出/中间产物里是否已有稳定的 IR→源码行映射可复用？（如 trace.log_icdg.log 或其他文件）格式需确认，以支持快速匹配。
+去重策略的准确性：同一 IR 可能对应多个源码行（或同一源码行对应多条 IR）。当前策略“命中就删除源码行”可能过度删除或遗漏，需定义优先级/合并策略。
+性能：对函数内每行都做一次切片，函数较大时成本高；是否需要限制最大行数或并行/缓存？
+子图根的确定：每次 Slicer4J 结果的“根”节点选择规则要明确（例如切片起点对应的节点？生成的 slice-graph.pdf 里哪个节点作为根）。
+输入边界：如何处理多行语句/空行/注释/编译生成行号偏移；以及起点行若不在函数内或无法解析时的降级。
+路径/工作目录：每次切片输出目录命名规则（subtree_0, subtree_1,...）及清理策略。
+
+
+1. a = b + c;
+   e = b + d;
+   if e first, a will not be processed
+2. a = 1 + 1;
+   b = 1 + 1;
+   if b firsy, a?

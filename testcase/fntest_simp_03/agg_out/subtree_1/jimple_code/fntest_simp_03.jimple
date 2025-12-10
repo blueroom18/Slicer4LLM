@@ -1,0 +1,51 @@
+public class fntest_simp_03 extends java.lang.Object
+{
+
+    public void <init>()
+    {
+        fntest_simp_03 l0;
+
+        l0 := @this: fntest_simp_03;
+
+        specialinvoke l0.<java.lang.Object: void <init>()>();
+
+        return;
+    }
+
+    public static int f1()
+    {
+        return 1;
+    }
+
+    public static int f2()
+    {
+        return 2;
+    }
+
+    public static int f3()
+    {
+        return 3;
+    }
+
+    public static void f4()
+    {
+        staticinvoke <fntest_simp_03: int f1()>();
+
+        staticinvoke <fntest_simp_03: int f2()>();
+
+        staticinvoke <fntest_simp_03: int f3()>();
+
+        return;
+    }
+
+    public static void main(java.lang.String[])
+    {
+        java.lang.String[] l0;
+
+        l0 := @parameter0: java.lang.String[];
+
+        staticinvoke <fntest_simp_03: void f4()>();
+
+        return;
+    }
+}
