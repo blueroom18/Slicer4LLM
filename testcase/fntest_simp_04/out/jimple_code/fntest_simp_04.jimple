@@ -27,15 +27,23 @@ public class fntest_simp_04 extends java.lang.Object
         return 3;
     }
 
-    public static void f4()
+    public static int f4()
     {
-        staticinvoke <fntest_simp_04: int f1()>();
+        int $stack5, $stack6, $stack7, l3, l4, $stack8;
 
-        staticinvoke <fntest_simp_04: int f2()>();
+        $stack5 = staticinvoke <fntest_simp_04: int f1()>();
 
-        staticinvoke <fntest_simp_04: int f3()>();
+        $stack6 = staticinvoke <fntest_simp_04: int f2()>();
 
-        return;
+        $stack7 = staticinvoke <fntest_simp_04: int f3()>();
+
+        l3 = $stack5 + $stack6;
+
+        l4 = $stack7 + 4;
+
+        $stack8 = l3 + l4;
+
+        return $stack8;
     }
 
     public static void main(java.lang.String[])
@@ -44,7 +52,7 @@ public class fntest_simp_04 extends java.lang.Object
 
         l0 := @parameter0: java.lang.String[];
 
-        staticinvoke <fntest_simp_04: void f4()>();
+        staticinvoke <fntest_simp_04: int f4()>();
 
         return;
     }

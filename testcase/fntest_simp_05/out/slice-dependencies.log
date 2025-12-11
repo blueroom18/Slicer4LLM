@@ -1,0 +1,18 @@
+Slice:
+---------------------
+(fntest_simp_05:16)  staticinvoke <fntest_simp_05: int f4()>() <---- fntest_simp_05:8
+(fntest_simp_05:16)  staticinvoke <fntest_simp_05: int f4()>() <---- fntest_simp_05:11
+(fntest_simp_05:16)  staticinvoke <fntest_simp_05: int f4()>() <---- fntest_simp_05:7
+(fntest_simp_05:16)  staticinvoke <fntest_simp_05: int f4()>() <---- fntest_simp_05:12
+(fntest_simp_05:16)  staticinvoke <fntest_simp_05: int f4()>() <---- fntest_simp_05:10
+(fntest_simp_05:16)  staticinvoke <fntest_simp_05: int f4()>() <---- fntest_simp_05:9
+(fntest_simp_05:7)  $stack5 = staticinvoke <fntest_simp_05: int f1()>() <---- fntest_simp_05:2
+(fntest_simp_05:2)  return 1 <---- fntest_simp_05:10
+(fntest_simp_05:8)  $stack6 = staticinvoke <fntest_simp_05: int f2()>() <---- fntest_simp_05:3
+(fntest_simp_05:3)  return 2 <---- fntest_simp_05:10
+(fntest_simp_05:9)  $stack7 = staticinvoke <fntest_simp_05: int f3()>() <---- fntest_simp_05:4
+(fntest_simp_05:4)  return 3 <---- fntest_simp_05:11
+(fntest_simp_05:10)  l3 = $stack5 + $stack6 <---- fntest_simp_05:12
+(fntest_simp_05:11)  l4 = $stack7 + 4 <---- fntest_simp_05:12
+(fntest_simp_05:12)  $stack8 = l3 + l4 <---- fntest_simp_05:12
+(fntest_simp_05:12)  return $stack8 <---- fntest_simp_05:12

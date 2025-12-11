@@ -1,0 +1,6 @@
+0, void main(java.lang.String[]), SliceMe, $stack2 = lengthof args:THREAD:1:LINENO:4:FILE:SliceMe:PRED:[]:SUCC:[1 (FLOW_EDGE)]:TID:1
+1, void main(java.lang.String[]), SliceMe, if $stack2 <= 0 goto parsed = null:THREAD:1:LINENO:4:FILE:SliceMe:PRED:[0 (FLOW_EDGE)]:SUCC:[2 (FLOW_EDGE)]:TID:1
+2, void main(java.lang.String[]), SliceMe, parsed = null:THREAD:1:LINENO:7:FILE:SliceMe:PRED:[1 (FLOW_EDGE)]:SUCC:[3 (FLOW_EDGE)]:TID:1
+3, void main(java.lang.String[]), SliceMe, $stack4 = <java.lang.System: java.io.PrintStream out>:THREAD:1:LINENO:9:FILE:SliceMe:PRED:[2 (FLOW_EDGE)]:SUCC:[4 (FLOW_EDGE)]:TID:1
+4, void main(java.lang.String[]), SliceMe, $stack3 = lengthof parsed:THREAD:1:LINENO:9:FILE:SliceMe:PRED:[3 (FLOW_EDGE)]:SUCC:[5 (FLOW_EDGE)]:TID:1
+5, void main(java.lang.String[]), SliceMe, virtualinvoke $stack4.<java.io.PrintStream: void println(int)>($stack3):THREAD:1:LINENO:9:FILE:SliceMe:PRED:[4 (FLOW_EDGE)]:SUCC:[]:TID:1

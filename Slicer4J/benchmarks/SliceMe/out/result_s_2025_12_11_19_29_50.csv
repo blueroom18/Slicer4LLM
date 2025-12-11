@@ -1,0 +1,4 @@
+ID, Method, Class, Line, Source, Var
+-1, void main(java.lang.String[]), SliceMe, $stack2 = lengthof l0, 4, -1, (stack2:1:-1)
+-1, void main(java.lang.String[]), SliceMe, if $stack2 <= 0 goto l1 = null, 4, -1, (:2:-1)
+-1, void main(java.lang.String[]), SliceMe, l1 = null, 7, -1, (:2:-1)

@@ -16,11 +16,11 @@ SLF4J: Actual binding is of type [org.slf4j.impl.SimpleLoggerFactory]
 [main] INFO JavaInstrumenter - start (270): Writing output ... 
 [main] INFO JavaInstrumenter - start (272): Output written ... 
 [main] INFO JavaInstrumenter - start (274): Writing log file... 
-[main] INFO JavaInstrumenter - start (286): Number of Jimple statements (jarSize): 11
+[main] INFO JavaInstrumenter - start (286): Number of Jimple statements (jarSize): 14
 [main] INFO JavaInstrumenter - start (287): Writing JAR
-[main] INFO JavaInstrumenter - start (289): Soot file: /home/zzh/Research/tmp/slicer_test_version_25-12-11/Slicer4LLM/testcase/fntest_simp_04/sootOutput
+[main] INFO JavaInstrumenter - start (289): Soot file: /home/zzh/Research/tmp/slicer_test_version_25-12-11/Slicer4LLM/sootOutput
 [main] INFO JavaInstrumenter - start (290): Soot file is directory?: true
 [main] INFO JavaInstrumenter - start (302): Writing size file ... 
 [main] INFO JavaInstrumenter - start (314): Number of classes: 5
 [main] INFO JavaInstrumenter - start (341): Instrumentation done: file wrote /home/zzh/Research/tmp/slicer_test_version_25-12-11/Slicer4LLM/testcase/fntest_simp_04/out/fntest_simp_04_i.jar
-[main] INFO Slicer - terminate (491): Time: 0.753602128
+[main] INFO Slicer - terminate (491): Time: 1.028521229

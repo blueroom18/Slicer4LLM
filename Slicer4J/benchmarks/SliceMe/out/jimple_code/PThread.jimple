@@ -1,0 +1,100 @@
+public class PThread extends java.lang.Object implements java.lang.Runnable
+{
+    java.lang.String[] args;
+    int index;
+    int[] arr;
+
+    void <init>(java.lang.String[], int)
+    {
+        int l2;
+        PThread l0;
+        java.lang.String[] l1;
+
+        l0 := @this: PThread;
+
+        l1 := @parameter0: java.lang.String[];
+
+        l2 := @parameter1: int;
+
+        specialinvoke l0.<java.lang.Object: void <init>()>();
+
+        l0.<PThread: int[] arr> = null;
+
+        l0.<PThread: java.lang.String[] args> = l1;
+
+        l0.<PThread: int index> = l2;
+
+        return;
+    }
+
+    public void run()
+    {
+        PThread l0;
+        java.lang.String[] $stack1, $stack5;
+        int[] $stack7;
+        int $stack2, $stack3, $stack4;
+        java.lang.String $stack6;
+
+        l0 := @this: PThread;
+
+        $stack3 = l0.<PThread: int index>;
+
+        $stack1 = l0.<PThread: java.lang.String[] args>;
+
+        $stack2 = lengthof $stack1;
+
+        if $stack3 >= $stack2 goto label1;
+
+        $stack5 = l0.<PThread: java.lang.String[] args>;
+
+        $stack4 = l0.<PThread: int index>;
+
+        $stack6 = $stack5[$stack4];
+
+        $stack7 = specialinvoke l0.<PThread: int[] parse(java.lang.String)>($stack6);
+
+        l0.<PThread: int[] arr> = $stack7;
+
+     label1:
+        return;
+    }
+
+    private int[] parse(java.lang.String)
+    {
+        PThread l0;
+        char $stack6;
+        int[] l2;
+        int $stack4, $stack5, $stack7, l3, $i0;
+        java.lang.String l1;
+
+        l0 := @this: PThread;
+
+        l1 := @parameter0: java.lang.String;
+
+        $stack4 = virtualinvoke l1.<java.lang.String: int length()>();
+
+        l2 = newarray (int)[$stack4];
+
+        l3 = 0;
+
+     label1:
+        $stack5 = virtualinvoke l1.<java.lang.String: int length()>();
+
+        if l3 >= $stack5 goto label2;
+
+        $stack6 = virtualinvoke l1.<java.lang.String: char charAt(int)>(l3);
+
+        $i0 = (int) $stack6;
+
+        $stack7 = $i0 - 48;
+
+        l2[l3] = $stack7;
+
+        l3 = l3 + 1;
+
+        goto label1;
+
+     label2:
+        return l2;
+    }
+}

@@ -9,7 +9,7 @@ SLF4J: Actual binding is of type [org.slf4j.impl.SimpleLoggerFactory]
 [main] INFO Parser - expandTrace (156): Done parsing
 [main] WARN Parser - readFile (66): Writing out trace file is disabled!
 [main] INFO Slicer - main (266): Started graph construction
-[main] INFO DynamicControlFlowGraph - createDCFG (86): Trace size: 9
-[main] INFO DynamicControlFlowGraph - createDCFG (96): Progress: 0/9 (0), time: 0.0
+[main] INFO DynamicControlFlowGraph - createDCFG (86): Trace size: 12
+[main] INFO DynamicControlFlowGraph - createDCFG (96): Progress: 0/12 (0), time: 0.0
 [main] INFO Slicer - main (270): Finished graph construction
-[main] INFO Slicer - terminate (491): Time: 0.29872078
+[main] INFO Slicer - terminate (491): Time: 0.327518369

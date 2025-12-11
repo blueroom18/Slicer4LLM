@@ -1,0 +1,73 @@
+{
+  "nodes": [
+    {
+      "call_key": "fntest_simp_04.int f4() | tid:1",
+      "size": 2,
+      "node_ids": [
+        5,
+        8
+      ],
+      "methods": [
+        "fntest_simp_04.int f4()"
+      ],
+      "source_files": [
+        "fntest_simp_04"
+      ],
+      "source_lines": [
+        9,
+        11
+      ],
+      "thread_ids": [
+        1
+      ],
+      "out_edges": [
+        "fntest_simp_04.int f3() | tid:1"
+      ],
+      "in_edges": [],
+      "internal_edge_types": {}
+    },
+    {
+      "call_key": "fntest_simp_04.int f3() | tid:1",
+      "size": 1,
+      "node_ids": [
+        6
+      ],
+      "methods": [
+        "fntest_simp_04.int f3()"
+      ],
+      "source_files": [
+        "fntest_simp_04"
+      ],
+      "source_lines": [
+        4
+      ],
+      "thread_ids": [
+        1
+      ],
+      "out_edges": [],
+      "in_edges": [
+        "fntest_simp_04.int f4() | tid:1"
+      ],
+      "internal_edge_types": {}
+    }
+  ],
+  "edges": [
+    {
+      "source": "fntest_simp_04.int f4() | tid:1",
+      "target": "fntest_simp_04.int f3() | tid:1",
+      "type": "control"
+    }
+  ],
+  "meta": {
+    "source_path": "testcase/fntest_simp_04/out/trace.log_icdg.log",
+    "invocation_completed": false,
+    "slice_filter": "testcase/fntest_simp_04/out/slice-dependencies.log",
+    "filtered_nodes": 3,
+    "root_nodes": [
+      5,
+      8
+    ],
+    "agg_nodes": 2,
+    "line_nodes": 3
+  }
+}

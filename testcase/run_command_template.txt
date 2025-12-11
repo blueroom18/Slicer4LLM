@@ -1,8 +1,8 @@
-python3 /home/zzh/Research/slicer_temp/Slicer4J/scripts/slicer4j.py 
--j /home/zzh/Research/slicer_temp/testcase/fntest_simp_02/fntest_simp_02.jar 
--o /home/zzh/Research/slicer_temp/testcase/fntest_simp_02/out 
--b fntest_simp_02:12 
--m "fntest_simp_02"
+python3 /home/zzh/Research/tmp/slicer_test_version_25-12-11/Slicer4LLM/Slicer4J/scripts/slicer4j.py\ 
+-j  /home/zzh/Research/tmp/slicer_test_version_25-12-11/Slicer4LLM/testcase/fntest_simp_04/fntest_simp_04.jar\ 
+-o  /home/zzh/Research/tmp/slicer_test_version_25-12-11/Slicer4LLM/testcase/fntest_simp_04/out\ 
+-b fntest_simp_04:11\
+-m "fntest_simp_04"
 
 echo "$SLICER4J_SCRIPT" = /home/zzh/Research/slicer_temp/Slicer4J/scripts/slicer4j.py 
 echo "$TESTCASE_DIR" = /home/zzh/Research/slicer_temp/testcase

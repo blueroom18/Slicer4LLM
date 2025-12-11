@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "call_key": "SliceMe.void main(java.lang.String[]) | tid:1",
+      "size": 6,
+      "node_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "methods": [
+        "SliceMe.void main(java.lang.String[])"
+      ],
+      "source_files": [
+        "SliceMe"
+      ],
+      "source_lines": [
+        4,
+        7,
+        9
+      ],
+      "thread_ids": [
+        1
+      ],
+      "out_edges": [],
+      "in_edges": [],
+      "internal_edge_types": {
+        "temporal": 5
+      }
+    }
+  ],
+  "edges": [],
+  "meta": {
+    "source_path": "/home/zzh/Research/tmp/slicer_test_version_25-12-11/Slicer4LLM/testcase/SliceMe/out/trace.log_icdg.log",
+    "invocation_completed": false,
+    "slice_filter": "/home/zzh/Research/tmp/slicer_test_version_25-12-11/Slicer4LLM/testcase/SliceMe/out/slice-dependencies.log",
+    "filtered_nodes": 6,
+    "root_nodes": [
+      0
+    ],
+    "agg_nodes": 1,
+    "line_nodes": 6
+  }
+}

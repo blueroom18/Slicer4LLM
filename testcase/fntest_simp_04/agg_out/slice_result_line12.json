@@ -1,0 +1,143 @@
+{
+  "nodes": [
+    {
+      "call_key": "fntest_simp_04.int f4() | tid:1",
+      "size": 7,
+      "node_ids": [
+        1,
+        3,
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "methods": [
+        "fntest_simp_04.int f4()"
+      ],
+      "source_files": [
+        "fntest_simp_04"
+      ],
+      "source_lines": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "thread_ids": [
+        1
+      ],
+      "out_edges": [
+        "fntest_simp_04.int f1() | tid:1",
+        "fntest_simp_04.int f2() | tid:1",
+        "fntest_simp_04.int f3() | tid:1"
+      ],
+      "in_edges": [],
+      "internal_edge_types": {
+        "temporal": 6
+      }
+    },
+    {
+      "call_key": "fntest_simp_04.int f1() | tid:1",
+      "size": 1,
+      "node_ids": [
+        2
+      ],
+      "methods": [
+        "fntest_simp_04.int f1()"
+      ],
+      "source_files": [
+        "fntest_simp_04"
+      ],
+      "source_lines": [
+        2
+      ],
+      "thread_ids": [
+        1
+      ],
+      "out_edges": [],
+      "in_edges": [
+        "fntest_simp_04.int f4() | tid:1"
+      ],
+      "internal_edge_types": {}
+    },
+    {
+      "call_key": "fntest_simp_04.int f2() | tid:1",
+      "size": 1,
+      "node_ids": [
+        4
+      ],
+      "methods": [
+        "fntest_simp_04.int f2()"
+      ],
+      "source_files": [
+        "fntest_simp_04"
+      ],
+      "source_lines": [
+        3
+      ],
+      "thread_ids": [
+        1
+      ],
+      "out_edges": [],
+      "in_edges": [
+        "fntest_simp_04.int f4() | tid:1"
+      ],
+      "internal_edge_types": {}
+    },
+    {
+      "call_key": "fntest_simp_04.int f3() | tid:1",
+      "size": 1,
+      "node_ids": [
+        6
+      ],
+      "methods": [
+        "fntest_simp_04.int f3()"
+      ],
+      "source_files": [
+        "fntest_simp_04"
+      ],
+      "source_lines": [
+        4
+      ],
+      "thread_ids": [
+        1
+      ],
+      "out_edges": [],
+      "in_edges": [
+        "fntest_simp_04.int f4() | tid:1"
+      ],
+      "internal_edge_types": {}
+    }
+  ],
+  "edges": [
+    {
+      "source": "fntest_simp_04.int f4() | tid:1",
+      "target": "fntest_simp_04.int f1() | tid:1",
+      "type": "control"
+    },
+    {
+      "source": "fntest_simp_04.int f4() | tid:1",
+      "target": "fntest_simp_04.int f2() | tid:1",
+      "type": "control"
+    },
+    {
+      "source": "fntest_simp_04.int f4() | tid:1",
+      "target": "fntest_simp_04.int f3() | tid:1",
+      "type": "control"
+    }
+  ],
+  "meta": {
+    "source_path": "testcase/fntest_simp_04/out/trace.log_icdg.log",
+    "invocation_completed": false,
+    "slice_filter": "testcase/fntest_simp_04/out/slice-dependencies.log",
+    "filtered_nodes": 10,
+    "root_nodes": [
+      1
+    ],
+    "agg_nodes": 4,
+    "line_nodes": 10
+  }
+}

@@ -1,0 +1,7 @@
+ID, Method, Class, Line, Source, Var
+-1, void main(java.lang.String[]), SliceMe, $stack2 = lengthof args, 4, -1, (stack2:1:-1)
+-1, void main(java.lang.String[]), SliceMe, if $stack2 <= 0 goto parsed = null, 4, -1, (:2:-1)
+-1, void main(java.lang.String[]), SliceMe, parsed = null, 7, -1, (parsed:4:-1)
+-1, void main(java.lang.String[]), SliceMe, $stack4 = <java.lang.System: java.io.PrintStream out>, 9, -1, (stack4:5:-1)
+-1, void main(java.lang.String[]), SliceMe, $stack3 = lengthof parsed, 9, -1, (stack3:5:-1)
+-1, void main(java.lang.String[]), SliceMe, virtualinvoke $stack4.<java.io.PrintStream: void println(int)>($stack3), 9, -1, (:5:-1)

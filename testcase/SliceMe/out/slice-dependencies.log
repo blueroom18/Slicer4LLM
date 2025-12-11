@@ -1,0 +1,8 @@
+Slice:
+---------------------
+(SliceMe:4)  $stack2 = lengthof args <---- SliceMe:4
+(SliceMe:4)  if $stack2 <= 0  <---- SliceMe:7
+(SliceMe:7)  parsed = null <---- SliceMe:9
+(SliceMe:9)  $stack4 = <java.lang.System: java.io.PrintStream out> <---- SliceMe:9
+(SliceMe:9)  $stack3 = lengthof parsed <---- SliceMe:9
+(SliceMe:9)  virtualinvoke $stack4.<java.io.PrintStream: void println(int)>($stack3) <---- SliceMe:9

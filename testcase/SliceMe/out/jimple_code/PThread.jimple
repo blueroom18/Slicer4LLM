@@ -1,0 +1,100 @@
+public class PThread extends java.lang.Object implements java.lang.Runnable
+{
+    java.lang.String[] args;
+    int index;
+    int[] arr;
+
+    void <init>(java.lang.String[], int)
+    {
+        int index;
+        PThread this;
+        java.lang.String[] args;
+
+        this := @this: PThread;
+
+        args := @parameter0: java.lang.String[];
+
+        index := @parameter1: int;
+
+        specialinvoke this.<java.lang.Object: void <init>()>();
+
+        this.<PThread: int[] arr> = null;
+
+        this.<PThread: java.lang.String[] args> = args;
+
+        this.<PThread: int index> = index;
+
+        return;
+    }
+
+    public void run()
+    {
+        PThread this;
+        java.lang.String[] $stack1, $stack5;
+        int[] $stack7;
+        int $stack2, $stack3, $stack4;
+        java.lang.String $stack6;
+
+        this := @this: PThread;
+
+        $stack3 = this.<PThread: int index>;
+
+        $stack1 = this.<PThread: java.lang.String[] args>;
+
+        $stack2 = lengthof $stack1;
+
+        if $stack3 >= $stack2 goto label1;
+
+        $stack5 = this.<PThread: java.lang.String[] args>;
+
+        $stack4 = this.<PThread: int index>;
+
+        $stack6 = $stack5[$stack4];
+
+        $stack7 = specialinvoke this.<PThread: int[] parse(java.lang.String)>($stack6);
+
+        this.<PThread: int[] arr> = $stack7;
+
+     label1:
+        return;
+    }
+
+    private int[] parse(java.lang.String)
+    {
+        PThread this;
+        char $stack6;
+        int[] arr;
+        int $stack4, $stack5, $stack7, i, $i0;
+        java.lang.String str;
+
+        this := @this: PThread;
+
+        str := @parameter0: java.lang.String;
+
+        $stack4 = virtualinvoke str.<java.lang.String: int length()>();
+
+        arr = newarray (int)[$stack4];
+
+        i = 0;
+
+     label1:
+        $stack5 = virtualinvoke str.<java.lang.String: int length()>();
+
+        if i >= $stack5 goto label2;
+
+        $stack6 = virtualinvoke str.<java.lang.String: char charAt(int)>(i);
+
+        $i0 = (int) $stack6;
+
+        $stack7 = $i0 - 48;
+
+        arr[i] = $stack7;
+
+        i = i + 1;
+
+        goto label1;
+
+     label2:
+        return arr;
+    }
+}

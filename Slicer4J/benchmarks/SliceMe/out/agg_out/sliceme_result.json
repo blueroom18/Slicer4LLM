@@ -1,0 +1,43 @@
+{
+  "nodes": [
+    {
+      "call_key": "SliceMe.void main(java.lang.String[]) | tid:1",
+      "size": 3,
+      "node_ids": [
+        0,
+        1,
+        2
+      ],
+      "methods": [
+        "SliceMe.void main(java.lang.String[])"
+      ],
+      "source_files": [
+        "SliceMe"
+      ],
+      "source_lines": [
+        4,
+        7
+      ],
+      "thread_ids": [
+        1
+      ],
+      "out_edges": [],
+      "in_edges": [],
+      "internal_edge_types": {
+        "temporal": 2
+      }
+    }
+  ],
+  "edges": [],
+  "meta": {
+    "source_path": "Slicer4J/benchmarks/SliceMe/out/trace.log_icdg.log",
+    "invocation_completed": false,
+    "slice_filter": "Slicer4J/benchmarks/SliceMe/out/slice-dependencies.log",
+    "filtered_nodes": 3,
+    "root_nodes": [
+      0
+    ],
+    "agg_nodes": 1,
+    "line_nodes": 3
+  }
+}
