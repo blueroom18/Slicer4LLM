@@ -1,0 +1,21 @@
+Slice:
+---------------------
+(fntest_simp_04:17)  staticinvoke <fntest_simp_04: void f4()>() <---- fntest_simp_04:10
+(fntest_simp_04:17)  staticinvoke <fntest_simp_04: void f4()>() <---- fntest_simp_04:13
+(fntest_simp_04:17)  staticinvoke <fntest_simp_04: void f4()>() <---- fntest_simp_04:11
+(fntest_simp_04:17)  staticinvoke <fntest_simp_04: void f4()>() <---- fntest_simp_04:12
+(fntest_simp_04:17)  staticinvoke <fntest_simp_04: void f4()>() <---- fntest_simp_04:7
+(fntest_simp_04:17)  staticinvoke <fntest_simp_04: void f4()>() <---- fntest_simp_04:8
+(fntest_simp_04:17)  staticinvoke <fntest_simp_04: void f4()>() <---- fntest_simp_04:9
+(fntest_simp_04:7)  $stack5 = staticinvoke <fntest_simp_04: int f1()>() <---- fntest_simp_04:2
+(fntest_simp_04:2)  return 1 <---- fntest_simp_04:10
+(fntest_simp_04:8)  $stack6 = staticinvoke <fntest_simp_04: int f2()>() <---- fntest_simp_04:3
+(fntest_simp_04:3)  return 2 <---- fntest_simp_04:10
+(fntest_simp_04:9)  $stack7 = staticinvoke <fntest_simp_04: int f3()>() <---- fntest_simp_04:4
+(fntest_simp_04:4)  return 3 <---- fntest_simp_04:11
+(fntest_simp_04:10)  l3 = $stack5 + $stack6 <---- fntest_simp_04:12
+(fntest_simp_04:11)  l4 = $stack7 + 4 <---- fntest_simp_04:13
+(fntest_simp_04:12)  $stack8 = <java.lang.System: java.io.PrintStream out> <---- fntest_simp_04:12
+(fntest_simp_04:12)  virtualinvoke $stack8.<java.io.PrintStream: void println(int)>(l3) <---- fntest_simp_04:13
+(fntest_simp_04:13)  $stack9 = <java.lang.System: java.io.PrintStream out> <---- fntest_simp_04:13
+(fntest_simp_04:13)  virtualinvoke $stack9.<java.io.PrintStream: void println(int)>(l4) <---- fntest_simp_04:13

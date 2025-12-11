@@ -1,0 +1,58 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer4LLM/Slicer4J/Slicer4J/target/slicer4j-jar-with-dependencies.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer4LLM/Slicer4J/Slicer4J/target/lib/slf4j-simple-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.SimpleLoggerFactory]
+[main] INFO Slicer - main (216): Started Slicer4J
+[main] INFO JimpleWriter - initialize (17): Initializing Instrumenter
+[main] INFO JimpleWriter - initialize (33): Initialization done
+[main] INFO JimpleWriter - start (40): Running packs ... 
+[Thread-5] ERROR heros.solver.CountingThreadPoolExecutor - Worker thread execution failed: Failed to apply jb to <fntest_simp_03: void f4()>
+java.lang.RuntimeException: Failed to apply jb to <fntest_simp_03: void f4()>
+	at soot.asm.AsmMethodSource.getBody(AsmMethodSource.java:2282)
+	at soot.SootMethod.retrieveActiveBody(SootMethod.java:446)
+	at soot.PackManager.lambda$retrieveAllBodies$2(PackManager.java:1252)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:750)
+Caused by: java.lang.RuntimeException: type inference failed!
+	at soot.jimple.toolkits.typing.TypeAssigner.internalTransform(TypeAssigner.java:146)
+	at soot.BodyTransformer.transform(BodyTransformer.java:47)
+	at soot.Transform.apply(Transform.java:126)
+	at soot.JimpleBodyPack.applyPhaseOptions(JimpleBodyPack.java:79)
+	at soot.JimpleBodyPack.internalApply(JimpleBodyPack.java:112)
+	at soot.Pack.apply(Pack.java:126)
+	at soot.asm.AsmMethodSource.getBody(AsmMethodSource.java:2280)
+	... 5 more
+Exception in thread "Thread-5" Exception in thread "main" java.lang.RuntimeException: Failed to apply jb to <fntest_simp_03: void f4()>
+	at soot.asm.AsmMethodSource.getBody(AsmMethodSource.java:2282)
+	at soot.SootMethod.retrieveActiveBody(SootMethod.java:446)
+	at soot.PackManager.lambda$retrieveAllBodies$2(PackManager.java:1252)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:750)
+Caused by: java.lang.RuntimeException: type inference failed!
+	at soot.jimple.toolkits.typing.TypeAssigner.internalTransform(TypeAssigner.java:146)
+	at soot.BodyTransformer.transform(BodyTransformer.java:47)
+	at soot.Transform.apply(Transform.java:126)
+	at soot.JimpleBodyPack.applyPhaseOptions(JimpleBodyPack.java:79)
+	at soot.JimpleBodyPack.internalApply(JimpleBodyPack.java:112)
+	at soot.Pack.apply(Pack.java:126)
+	at soot.asm.AsmMethodSource.getBody(AsmMethodSource.java:2280)
+	... 5 more
+java.lang.RuntimeException: Failed to apply jb to <fntest_simp_03: void f4()>
+	at soot.asm.AsmMethodSource.getBody(AsmMethodSource.java:2282)
+	at soot.SootMethod.retrieveActiveBody(SootMethod.java:446)
+	at soot.PackManager.lambda$retrieveAllBodies$2(PackManager.java:1252)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:750)
+Caused by: java.lang.RuntimeException: type inference failed!
+	at soot.jimple.toolkits.typing.TypeAssigner.internalTransform(TypeAssigner.java:146)
+	at soot.BodyTransformer.transform(BodyTransformer.java:47)
+	at soot.Transform.apply(Transform.java:126)
+	at soot.JimpleBodyPack.applyPhaseOptions(JimpleBodyPack.java:79)
+	at soot.JimpleBodyPack.internalApply(JimpleBodyPack.java:112)
+	at soot.Pack.apply(Pack.java:126)
+	at soot.asm.AsmMethodSource.getBody(AsmMethodSource.java:2280)
+	... 5 more

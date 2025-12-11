@@ -1,0 +1,53 @@
+{
+  "function": "f4",
+  "class": "fntest_simp_05",
+  "source_file": "/home/zzh/Research/slicer4LLM/testcase/fntest_simp_05/fntest_simp_05.java",
+  "jar": "/home/zzh/Research/slicer4LLM/testcase/fntest_simp_05/fntest_simp_05.jar",
+  "line_range": [
+    6,
+    14
+  ],
+  "slices": [
+    {
+      "line": 6,
+      "nodes": []
+    },
+    {
+      "line": 9,
+      "nodes": [
+        5
+      ]
+    },
+    {
+      "line": 11,
+      "nodes": [
+        8
+      ]
+    },
+    {
+      "line": 12,
+      "nodes": [
+        9,
+        10
+      ]
+    },
+    {
+      "line": 13,
+      "nodes": [
+        11,
+        12
+      ]
+    },
+    {
+      "line": 14,
+      "nodes": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        13
+      ]
+    }
+  ]
+}

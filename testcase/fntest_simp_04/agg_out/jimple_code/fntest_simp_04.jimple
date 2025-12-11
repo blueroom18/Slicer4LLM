@@ -1,0 +1,66 @@
+public class fntest_simp_04 extends java.lang.Object
+{
+
+    public void <init>()
+    {
+        fntest_simp_04 l0;
+
+        l0 := @this: fntest_simp_04;
+
+        specialinvoke l0.<java.lang.Object: void <init>()>();
+
+        return;
+    }
+
+    public static int f1()
+    {
+        return 1;
+    }
+
+    public static int f2()
+    {
+        return 2;
+    }
+
+    public static int f3()
+    {
+        return 3;
+    }
+
+    public static void f4()
+    {
+        java.io.PrintStream $stack8, $stack9;
+        int $stack5, $stack6, $stack7, l3, l4;
+
+        $stack5 = staticinvoke <fntest_simp_04: int f1()>();
+
+        $stack6 = staticinvoke <fntest_simp_04: int f2()>();
+
+        $stack7 = staticinvoke <fntest_simp_04: int f3()>();
+
+        l3 = $stack5 + $stack6;
+
+        l4 = $stack7 + 4;
+
+        $stack8 = <java.lang.System: java.io.PrintStream out>;
+
+        virtualinvoke $stack8.<java.io.PrintStream: void println(int)>(l3);
+
+        $stack9 = <java.lang.System: java.io.PrintStream out>;
+
+        virtualinvoke $stack9.<java.io.PrintStream: void println(int)>(l4);
+
+        return;
+    }
+
+    public static void main(java.lang.String[])
+    {
+        java.lang.String[] l0;
+
+        l0 := @parameter0: java.lang.String[];
+
+        staticinvoke <fntest_simp_04: void f4()>();
+
+        return;
+    }
+}

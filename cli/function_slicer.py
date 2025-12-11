@@ -66,8 +66,14 @@ def main():
         )
 
     icdg_log = out_dir / "trace.log_icdg.log"
-    ddg = parse_icdg_log(icdg_log, target_method=args.method_name, target_class=args.class_name,
-                         line_range=(args.start_line, args.end_line))
+    slice_deps = out_dir / "slice-dependencies.log"
+    ddg = parse_icdg_log(
+        icdg_log,
+        target_method=args.method_name,
+        target_class=args.class_name,
+        line_range=(args.start_line, args.end_line),
+        slice_dependencies_path=slice_deps,
+    )
     line_to_nodes = build_line_to_nodes(ddg)
 
     fn_lines = list(range(args.start_line, args.end_line + 1))

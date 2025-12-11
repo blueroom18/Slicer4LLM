@@ -1,0 +1,8 @@
+ID, Method, Class, Line, Source, Var
+-1, void main(java.lang.String[]), fntest_simp_05, staticinvoke <fntest_simp_05: int f4()>(), 18, -1, (stack5:7:-1)
+-1, int f4(), fntest_simp_05, $stack5 = staticinvoke <fntest_simp_05: int f1()>(), 7, -1, (1:2:-1)
+-1, int f1(), fntest_simp_05, return 1, 2, -1, (stack5:7:-1)
+-1, int f4(), fntest_simp_05, $stack6 = staticinvoke <fntest_simp_05: int f2()>(), 8, -1, (2:4:-1)
+-1, int f2(), fntest_simp_05, return 2, 3, -1, (stack6:7:-1)
+-1, int f4(), fntest_simp_05, l3 = $stack5 + $stack6, 10, -1, (l3:13:-1)
+-1, int f4(), fntest_simp_05, return l3, 14, -1, (:13:-1)
