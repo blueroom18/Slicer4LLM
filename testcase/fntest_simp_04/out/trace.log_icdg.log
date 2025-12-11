@@ -1,0 +1,9 @@
+0, void main(java.lang.String[]), fntest_simp_04, staticinvoke <fntest_simp_04: void f4()>():THREAD:1:LINENO:15:FILE:fntest_simp_04:PRED:[]:SUCC:[1 (CALL_EDGE), 8 (FLOW_EDGE)]:TID:1
+1, void f4(), fntest_simp_04, staticinvoke <fntest_simp_04: int f1()>():THREAD:1:LINENO:7:FILE:fntest_simp_04:PRED:[0 (CALL_EDGE)]:SUCC:[2 (CALL_EDGE), 3 (FLOW_EDGE)]:TID:1
+2, int f1(), fntest_simp_04, return 1:THREAD:1:LINENO:2:FILE:fntest_simp_04:PRED:[1 (CALL_EDGE)]:SUCC:[]:TID:1
+3, void f4(), fntest_simp_04, staticinvoke <fntest_simp_04: int f2()>():THREAD:1:LINENO:8:FILE:fntest_simp_04:PRED:[1 (FLOW_EDGE)]:SUCC:[4 (CALL_EDGE), 5 (FLOW_EDGE)]:TID:1
+4, int f2(), fntest_simp_04, return 2:THREAD:1:LINENO:3:FILE:fntest_simp_04:PRED:[3 (CALL_EDGE)]:SUCC:[]:TID:1
+5, void f4(), fntest_simp_04, staticinvoke <fntest_simp_04: int f3()>():THREAD:1:LINENO:9:FILE:fntest_simp_04:PRED:[3 (FLOW_EDGE)]:SUCC:[6 (CALL_EDGE), 7 (FLOW_EDGE)]:TID:1
+6, int f3(), fntest_simp_04, return 3:THREAD:1:LINENO:4:FILE:fntest_simp_04:PRED:[5 (CALL_EDGE)]:SUCC:[]:TID:1
+7, void f4(), fntest_simp_04, return:THREAD:1:LINENO:12:FILE:fntest_simp_04:PRED:[5 (FLOW_EDGE)]:SUCC:[]:TID:1
+8, void main(java.lang.String[]), fntest_simp_04, return:THREAD:1:LINENO:16:FILE:fntest_simp_04:PRED:[0 (FLOW_EDGE)]:SUCC:[]:TID:1
