@@ -12,31 +12,31 @@ SLF4J: Actual binding is of type [org.slf4j.impl.SimpleLoggerFactory]
 [main] INFO DynamicControlFlowGraph - createDCFG (86): Trace size: 10
 [main] INFO DynamicControlFlowGraph - createDCFG (96): Progress: 0/10 (0), time: 0.0
 [main] INFO Slicer - main (270): Finished graph construction
-[main] INFO Slicer - setBackwardSlicePositions (125): backwardSlicePositions: 4
-[main] INFO SliceJava - slice (47): Next slice: 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02
+[main] INFO Slicer - setBackwardSlicePositions (125): backwardSlicePositions: 2
+[main] INFO SliceJava - slice (47): Next slice: 2, int f3(), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f1()>():THREAD:1:LINENO:6:FILE:fntest_simp_02
 [main] INFO SliceJava - slice (48): Current slice size: 0
-[main] INFO SlicePrinter - printSlices (325): Printing dynamic slice:
-[main] INFO SlicePrinter - printSlices (329): Pair 1, void main(java.lang.String[]), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f3()>():THREAD:1:LINENO:12:FILE:fntest_simp_02,(:1:-1)   from:Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)
-[main] INFO SlicePrinter - printSlices (329): Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)   from:Pair 5, int f2(), fntest_simp_02, return 2:THREAD:1:LINENO:3:FILE:fntest_simp_02,(:5:-1)
-[main] INFO SlicePrinter - printSlices (329): Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)   from:Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)
-[main] INFO SlicePrinter - printSlices (329): Pair 5, int f2(), fntest_simp_02, return 2:THREAD:1:LINENO:3:FILE:fntest_simp_02,(:5:-1)   from:Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:5:-1)
-[main] INFO SlicePrinter - printSlices (331): Printing static slice:
-[main] INFO SlicePrinter - printSlices (336): <fntest_simp_02: void main(java.lang.String[])>:12--1:$stack2 = staticinvoke <fntest_simp_02: int f3()>()   from:Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)
-[main] INFO SlicePrinter - printSlices (336): <fntest_simp_02: int f3()>:7--1:$stack3 = staticinvoke <fntest_simp_02: int f2()>()   from:Pair 5, int f2(), fntest_simp_02, return 2:THREAD:1:LINENO:3:FILE:fntest_simp_02,(:5:-1)
-[main] INFO SlicePrinter - printSlices (336): <fntest_simp_02: int f3()>:7--1:$stack3 = staticinvoke <fntest_simp_02: int f2()>()   from:Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)
-[main] INFO SlicePrinter - printSlices (336): <fntest_simp_02: int f2()>:3--1:return 2   from:Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:5:-1)
-[main] INFO SlicePrinter - printSliceGraph (342): Graph:
-[main] INFO SlicePrinter - printSliceGraph (346): 4 --> 1
-[main] INFO SlicePrinter - printSliceGraph (346): 4 --> 5
-[main] INFO SlicePrinter - printSliceGraph (346): 5 --> 4
-[main] INFO SlicePrinter - printSliceGraph (349): Graph End
-[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - input  file:///tmp/GraphvizJava/DotEngine5186750959994790537/dotfile.dot
-[main] INFO guru.nidi.graphviz.service.CommandLineExecutor - executing command [/bin/sh, -c, dot -Kdot -Tpdf  /tmp/GraphvizJava/DotEngine5186750959994790537/dotfile.dot -ooutfile.pdf]
-[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - output file:///tmp/GraphvizJava/DotEngine5186750959994790537/outfile.pdf
-[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - input  file:///tmp/GraphvizJava/DotEngine2187687504889802159/dotfile.dot
-[main] INFO guru.nidi.graphviz.service.CommandLineExecutor - executing command [/bin/sh, -c, dot -Kdot -Tpdf  /tmp/GraphvizJava/DotEngine2187687504889802159/dotfile.dot -ooutfile.pdf]
-[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - output file:///tmp/GraphvizJava/DotEngine2187687504889802159/outfile.pdf
-[main] INFO SlicePrinter - printSliceWithDependencies (280): toPrintMap is {1=[(fntest_simp_02:12)  $stack2 = staticinvoke <fntest_simp_02: int f3()>() <---- fntest_simp_02:7], 2147483646=[(fntest_simp_02:7)  $stack3 = staticinvoke <fntest_simp_02: int f2()>() <---- fntest_simp_02:7], 4=[(fntest_simp_02:7)  $stack3 = staticinvoke <fntest_simp_02: int f2()>() <---- fntest_simp_02:3], 5=[(fntest_simp_02:3)  return 2 <---- fntest_simp_02:7]}
-[main] INFO SlicePrinter - printToCSV (376): Number of lines: 3
+[main] INFO SlicePrinter - printSlices (344): Printing dynamic slice:
+[main] INFO SlicePrinter - printSlices (348): Pair 1, void main(java.lang.String[]), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f3()>():THREAD:1:LINENO:12:FILE:fntest_simp_02,(:1:-1)   from:Pair 2, int f3(), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f1()>():THREAD:1:LINENO:6:FILE:fntest_simp_02,(:2:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 2, int f3(), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f1()>():THREAD:1:LINENO:6:FILE:fntest_simp_02,(:2:-1)   from:Pair 2, int f3(), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f1()>():THREAD:1:LINENO:6:FILE:fntest_simp_02,(:2:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 2, int f3(), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f1()>():THREAD:1:LINENO:6:FILE:fntest_simp_02,(:2:-1)   from:Pair 3, int f1(), fntest_simp_02, return 1:THREAD:1:LINENO:2:FILE:fntest_simp_02,(:3:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 3, int f1(), fntest_simp_02, return 1:THREAD:1:LINENO:2:FILE:fntest_simp_02,(:3:-1)   from:Pair 2, int f3(), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f1()>():THREAD:1:LINENO:6:FILE:fntest_simp_02,(:3:-1)
+[main] INFO SlicePrinter - printSlices (350): Printing static slice:
+[main] INFO SlicePrinter - printSlices (355): <fntest_simp_02: void main(java.lang.String[])>:12--1:$stack2 = staticinvoke <fntest_simp_02: int f3()>()   from:Pair 2, int f3(), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f1()>():THREAD:1:LINENO:6:FILE:fntest_simp_02,(:2:-1)
+[main] INFO SlicePrinter - printSlices (355): <fntest_simp_02: int f3()>:6--1:$stack2 = staticinvoke <fntest_simp_02: int f1()>()   from:Pair 2, int f3(), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f1()>():THREAD:1:LINENO:6:FILE:fntest_simp_02,(:2:-1)
+[main] INFO SlicePrinter - printSlices (355): <fntest_simp_02: int f3()>:6--1:$stack2 = staticinvoke <fntest_simp_02: int f1()>()   from:Pair 3, int f1(), fntest_simp_02, return 1:THREAD:1:LINENO:2:FILE:fntest_simp_02,(:3:-1)
+[main] INFO SlicePrinter - printSlices (355): <fntest_simp_02: int f1()>:2--1:return 1   from:Pair 2, int f3(), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f1()>():THREAD:1:LINENO:6:FILE:fntest_simp_02,(:3:-1)
+[main] INFO SlicePrinter - printSliceGraph (361): Graph:
+[main] INFO SlicePrinter - printSliceGraph (365): 2 --> 1
+[main] INFO SlicePrinter - printSliceGraph (365): 2 --> 3
+[main] INFO SlicePrinter - printSliceGraph (365): 3 --> 2
+[main] INFO SlicePrinter - printSliceGraph (368): Graph End
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - input  file:///tmp/GraphvizJava/DotEngine7567215950524726074/dotfile.dot
+[main] INFO guru.nidi.graphviz.service.CommandLineExecutor - executing command [/bin/sh, -c, dot -Kdot -Tpdf  /tmp/GraphvizJava/DotEngine7567215950524726074/dotfile.dot -ooutfile.pdf]
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - output file:///tmp/GraphvizJava/DotEngine7567215950524726074/outfile.pdf
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - input  file:///tmp/GraphvizJava/DotEngine5821873456894379450/dotfile.dot
+[main] INFO guru.nidi.graphviz.service.CommandLineExecutor - executing command [/bin/sh, -c, dot -Kdot -Tpdf  /tmp/GraphvizJava/DotEngine5821873456894379450/dotfile.dot -ooutfile.pdf]
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - output file:///tmp/GraphvizJava/DotEngine5821873456894379450/outfile.pdf
+[main] INFO SlicePrinter - printSliceWithDependencies (299): toPrintMap is {1=[(fntest_simp_02:12)  $stack2 = staticinvoke <fntest_simp_02: int f3()>() <---- fntest_simp_02:6], 2147483646=[(fntest_simp_02:6)  $stack2 = staticinvoke <fntest_simp_02: int f1()>() <---- fntest_simp_02:6], 2=[(fntest_simp_02:6)  $stack2 = staticinvoke <fntest_simp_02: int f1()>() <---- fntest_simp_02:2], 3=[(fntest_simp_02:2)  return 1 <---- fntest_simp_02:6]}
+[main] INFO SlicePrinter - printToCSV (395): Number of lines: 3
 [main] INFO Slicer - main (379): Slice size: 4
-[main] INFO Slicer - terminate (492): Time: 0.547417483
+[main] INFO Slicer - terminate (492): Time: 0.626839022

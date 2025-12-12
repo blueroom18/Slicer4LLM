@@ -1,0 +1,14 @@
+Slice:
+---------------------
+(Main:6)  $stack2 = newarray (int)[2] <---- Main:18
+(Main:6)  $stack2[0] = 0 <---- Main:18
+(Main:6)  $stack2[1] = 1 <---- Main:17
+(Main:6)  $stack2[1] = 1 <---- Main:18
+(Main:7)  $stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2) <---- Main:17
+(Main:7)  $stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2) <---- Main:18
+(Main:17)  $stack1 = a[0] <---- Main:17
+(Main:17)  $stack2 = $stack1 + 1 <---- Main:17
+(Main:17)  a[0] = $stack2 <---- Main:18
+(Main:18)  return a <---- Main:8
+(Main:8)  staticinvoke <Main: void add(int[])>($stack3) <---- Main:14
+(Main:8)  staticinvoke <Main: void add(int[])>($stack3) <---- Main:8

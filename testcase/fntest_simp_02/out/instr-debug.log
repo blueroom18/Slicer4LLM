@@ -23,4 +23,4 @@ SLF4J: Actual binding is of type [org.slf4j.impl.SimpleLoggerFactory]
 [main] INFO JavaInstrumenter - start (302): Writing size file ... 
 [main] INFO JavaInstrumenter - start (314): Number of classes: 5
 [main] INFO JavaInstrumenter - start (341): Instrumentation done: file wrote /home/zzh/Research/slicer4Function/Slicer4LLM/testcase/fntest_simp_02/out/fntest_simp_02_i.jar
-[main] INFO Slicer - terminate (492): Time: 0.724452654
+[main] INFO Slicer - terminate (492): Time: 0.837969654

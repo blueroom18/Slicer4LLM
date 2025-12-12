@@ -1,0 +1,284 @@
+public class TreeAdd extends java.lang.Object
+{
+    private static int levels;
+    private static boolean printResult;
+    private static boolean printMsgs;
+
+    public void <init>()
+    {
+        TreeAdd this;
+
+        this := @this: TreeAdd;
+
+        specialinvoke this.<java.lang.Object: void <init>()>();
+
+        return;
+    }
+
+    public static void main(java.lang.String[])
+    {
+        TreeNode $stack13;
+        boolean $stack19, $stack53, $stack25;
+        java.lang.StringBuilder $stack20, $stack22, $stack23, $stack27, $stack29, $stack33, $stack35, $stack37, $stack41, $stack43, $stack45, $stack49;
+        java.lang.String[] args;
+        long $stack12, $stack15, $stack16, $stack18, $stack30, $stack38, $stack46;
+        int $stack14, $stack17;
+        java.lang.String $stack24, $stack34, $stack42, $stack50;
+        double $stack31, $stack32, $stack39, $stack40, $stack47, $stack48;
+        java.io.PrintStream $stack21, $stack26, $stack28, $stack36, $stack44;
+
+        args := @parameter0: java.lang.String[];
+
+        staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args);
+
+        $stack12 = staticinvoke <java.lang.System: long currentTimeMillis()>();
+
+        $stack13 = new TreeNode;
+
+        $stack14 = <TreeAdd: int levels>;
+
+        specialinvoke $stack13.<TreeNode: void <init>(int)>($stack14);
+
+        $stack15 = staticinvoke <java.lang.System: long currentTimeMillis()>();
+
+        $stack16 = staticinvoke <java.lang.System: long currentTimeMillis()>();
+
+        $stack17 = virtualinvoke $stack13.<TreeNode: int addTree()>();
+
+        $stack18 = staticinvoke <java.lang.System: long currentTimeMillis()>();
+
+        $stack19 = <TreeAdd: boolean printResult>;
+
+        if $stack19 != 0 goto label1;
+
+        $stack53 = <TreeAdd: boolean printMsgs>;
+
+        if $stack53 == 0 goto label2;
+
+     label1:
+        $stack21 = <java.lang.System: java.io.PrintStream out>;
+
+        $stack20 = new java.lang.StringBuilder;
+
+        specialinvoke $stack20.<java.lang.StringBuilder: void <init>()>();
+
+        $stack22 = virtualinvoke $stack20.<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>("Received results of ");
+
+        $stack23 = virtualinvoke $stack22.<java.lang.StringBuilder: java.lang.StringBuilder append(int)>($stack17);
+
+        $stack24 = virtualinvoke $stack23.<java.lang.StringBuilder: java.lang.String toString()>();
+
+        virtualinvoke $stack21.<java.io.PrintStream: void println(java.lang.String)>($stack24);
+
+     label2:
+        $stack25 = <TreeAdd: boolean printMsgs>;
+
+        if $stack25 == 0 goto label3;
+
+        $stack28 = <java.lang.System: java.io.PrintStream out>;
+
+        $stack27 = new java.lang.StringBuilder;
+
+        specialinvoke $stack27.<java.lang.StringBuilder: void <init>()>();
+
+        $stack29 = virtualinvoke $stack27.<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>("Treeadd alloc time ");
+
+        $stack30 = $stack15 - $stack12;
+
+        $stack31 = (double) $stack30;
+
+        $stack32 = $stack31 / 1000.0;
+
+        $stack33 = virtualinvoke $stack29.<java.lang.StringBuilder: java.lang.StringBuilder append(double)>($stack32);
+
+        $stack34 = virtualinvoke $stack33.<java.lang.StringBuilder: java.lang.String toString()>();
+
+        virtualinvoke $stack28.<java.io.PrintStream: void println(java.lang.String)>($stack34);
+
+        $stack36 = <java.lang.System: java.io.PrintStream out>;
+
+        $stack35 = new java.lang.StringBuilder;
+
+        specialinvoke $stack35.<java.lang.StringBuilder: void <init>()>();
+
+        $stack37 = virtualinvoke $stack35.<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>("Treeadd add time ");
+
+        $stack38 = $stack18 - $stack16;
+
+        $stack39 = (double) $stack38;
+
+        $stack40 = $stack39 / 1000.0;
+
+        $stack41 = virtualinvoke $stack37.<java.lang.StringBuilder: java.lang.StringBuilder append(double)>($stack40);
+
+        $stack42 = virtualinvoke $stack41.<java.lang.StringBuilder: java.lang.String toString()>();
+
+        virtualinvoke $stack36.<java.io.PrintStream: void println(java.lang.String)>($stack42);
+
+        $stack44 = <java.lang.System: java.io.PrintStream out>;
+
+        $stack43 = new java.lang.StringBuilder;
+
+        specialinvoke $stack43.<java.lang.StringBuilder: void <init>()>();
+
+        $stack45 = virtualinvoke $stack43.<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>("Treeadd total time ");
+
+        $stack46 = $stack18 - $stack12;
+
+        $stack47 = (double) $stack46;
+
+        $stack48 = $stack47 / 1000.0;
+
+        $stack49 = virtualinvoke $stack45.<java.lang.StringBuilder: java.lang.StringBuilder append(double)>($stack48);
+
+        $stack50 = virtualinvoke $stack49.<java.lang.StringBuilder: java.lang.String toString()>();
+
+        virtualinvoke $stack44.<java.io.PrintStream: void println(java.lang.String)>($stack50);
+
+     label3:
+        $stack26 = <java.lang.System: java.io.PrintStream out>;
+
+        virtualinvoke $stack26.<java.io.PrintStream: void println(int)>($stack17);
+
+        return;
+    }
+
+    private static final void parseCmdLine(java.lang.String[])
+    {
+        java.lang.String[] args;
+        java.lang.Integer $stack16;
+        int $stack4, $stack7, $stack14, $stack17, $stack19, i, $stack3;
+        java.lang.String $stack5, arg, $stack18;
+        boolean $stack6, $stack8, $stack9, $stack10, $stack11;
+        java.lang.RuntimeException $stack15;
+
+        args := @parameter0: java.lang.String[];
+
+        i = 0;
+
+     label1:
+        $stack3 = lengthof args;
+
+        if i >= $stack3 goto label6;
+
+        $stack5 = args[i];
+
+        $stack6 = virtualinvoke $stack5.<java.lang.String: boolean startsWith(java.lang.String)>("-");
+
+        if $stack6 == 0 goto label6;
+
+        $stack7 = i;
+
+        i = i + 1;
+
+        arg = args[$stack7];
+
+        $stack8 = virtualinvoke arg.<java.lang.String: boolean equals(java.lang.Object)>("-l");
+
+        if $stack8 == 0 goto label3;
+
+        $stack14 = lengthof args;
+
+        if i >= $stack14 goto label2;
+
+        $stack16 = new java.lang.Integer;
+
+        $stack17 = i;
+
+        i = i + 1;
+
+        $stack18 = args[$stack17];
+
+        specialinvoke $stack16.<java.lang.Integer: void <init>(java.lang.String)>($stack18);
+
+        $stack19 = virtualinvoke $stack16.<java.lang.Integer: int intValue()>();
+
+        <TreeAdd: int levels> = $stack19;
+
+        goto label1;
+
+     label2:
+        $stack15 = new java.lang.RuntimeException;
+
+        specialinvoke $stack15.<java.lang.RuntimeException: void <init>(java.lang.String)>("-l requires the number of levels");
+
+        throw $stack15;
+
+     label3:
+        $stack9 = virtualinvoke arg.<java.lang.String: boolean equals(java.lang.Object)>("-p");
+
+        if $stack9 == 0 goto label4;
+
+        <TreeAdd: boolean printResult> = 1;
+
+        goto label1;
+
+     label4:
+        $stack10 = virtualinvoke arg.<java.lang.String: boolean equals(java.lang.Object)>("-m");
+
+        if $stack10 == 0 goto label5;
+
+        <TreeAdd: boolean printMsgs> = 1;
+
+        goto label1;
+
+     label5:
+        $stack11 = virtualinvoke arg.<java.lang.String: boolean equals(java.lang.Object)>("-h");
+
+        if $stack11 == 0 goto label1;
+
+        staticinvoke <TreeAdd: void usage()>();
+
+        goto label1;
+
+     label6:
+        $stack4 = <TreeAdd: int levels>;
+
+        if $stack4 != 0 goto label7;
+
+        staticinvoke <TreeAdd: void usage()>();
+
+     label7:
+        return;
+    }
+
+    private static final void usage()
+    {
+        java.io.PrintStream $stack0, $stack1, $stack2, $stack3, $stack4;
+
+        $stack0 = <java.lang.System: java.io.PrintStream err>;
+
+        virtualinvoke $stack0.<java.io.PrintStream: void println(java.lang.String)>("usage: java TreeAdd -l <levels> [-p] [-m] [-h]");
+
+        $stack1 = <java.lang.System: java.io.PrintStream err>;
+
+        virtualinvoke $stack1.<java.io.PrintStream: void println(java.lang.String)>("    -l the number of levels in the tree");
+
+        $stack2 = <java.lang.System: java.io.PrintStream err>;
+
+        virtualinvoke $stack2.<java.io.PrintStream: void println(java.lang.String)>("    -m (print informative messages)");
+
+        $stack3 = <java.lang.System: java.io.PrintStream err>;
+
+        virtualinvoke $stack3.<java.io.PrintStream: void println(java.lang.String)>("    -p (print the result>)");
+
+        $stack4 = <java.lang.System: java.io.PrintStream err>;
+
+        virtualinvoke $stack4.<java.io.PrintStream: void println(java.lang.String)>("    -h (this message)");
+
+        staticinvoke <java.lang.System: void exit(int)>(0);
+
+        return;
+    }
+
+    static void <clinit>()
+    {
+        <TreeAdd: int levels> = 0;
+
+        <TreeAdd: boolean printResult> = 0;
+
+        <TreeAdd: boolean printMsgs> = 0;
+
+        return;
+    }
+}

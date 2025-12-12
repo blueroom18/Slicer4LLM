@@ -366,7 +366,7 @@ public class Slicer {
             SlicePrinter.printSlices(dynamicSlice);
         }
         SlicePrinter.printSliceGraph(dynamicSlice);
-        SlicePrinter.printFunctionCallGraph(slicer.outDir, dynamicSlice, icdg);
+        SlicePrinter.printFunctionCallGraph(slicer.outDir, dynamicSlice, icdg, slicer.backwardSlicePositions);
         SlicePrinter.printDotGraph(slicer.outDir, dynamicSlice);
         SlicePrinter.printSliceLines(slicer.outDir, dynamicSlice);
         SlicePrinter.printRawSlice(slicer.outDir, dynamicSlice);

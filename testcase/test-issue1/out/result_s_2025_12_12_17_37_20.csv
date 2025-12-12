@@ -1,0 +1,10 @@
+ID, Method, Class, Line, Source, Var
+-1, void main(java.lang.String[]), Main, $stack2 = newarray (int)[2], 6, -1, (a:7:-1)
+-1, void main(java.lang.String[]), Main, $stack2[0] = 0, 6, -1, (a:7:-1)
+-1, void main(java.lang.String[]), Main, $stack2[1] = 1, 6, -1, (a:4:-1)
+-1, void main(java.lang.String[]), Main, $stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2), 7, -1, (stack2:6:-1)
+-1, int[] addAndReturn(int[]), Main, $stack1 = a[0], 17, -1, (stack1:5:-1)
+-1, int[] addAndReturn(int[]), Main, $stack2 = $stack1 + 1, 17, -1, (stack2:6:-1)
+-1, int[] addAndReturn(int[]), Main, a[0] = $stack2, 17, -1, (a:7:-1)
+-1, int[] addAndReturn(int[]), Main, return a, 18, -1, (stack3:8:-1)
+-1, void main(java.lang.String[]), Main, staticinvoke <Main: void add(int[])>($stack3), 8, -1, (:12:-1)

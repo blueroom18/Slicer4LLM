@@ -1,0 +1,74 @@
+public class Main extends java.lang.Object
+{
+
+    public void <init>()
+    {
+        Main this;
+
+        this := @this: Main;
+
+        specialinvoke this.<java.lang.Object: void <init>()>();
+
+        return;
+    }
+
+    public static void main(java.lang.String[])
+    {
+        java.io.PrintStream $stack4;
+        int[] $stack2, $stack3;
+        java.lang.String[] args;
+        java.lang.String $stack5;
+
+        args := @parameter0: java.lang.String[];
+
+        $stack2 = newarray (int)[2];
+
+        $stack2[0] = 0;
+
+        $stack2[1] = 1;
+
+        $stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2);
+
+        staticinvoke <Main: void add(int[])>($stack3);
+
+        $stack4 = <java.lang.System: java.io.PrintStream out>;
+
+        $stack5 = staticinvoke <java.util.Arrays: java.lang.String toString(int[])>($stack3);
+
+        virtualinvoke $stack4.<java.io.PrintStream: void println(java.lang.String)>($stack5);
+
+        return;
+    }
+
+    public static void add(int[])
+    {
+        int $stack1, $stack2;
+        int[] a;
+
+        a := @parameter0: int[];
+
+        $stack1 = a[0];
+
+        $stack2 = $stack1 + 1;
+
+        a[0] = $stack2;
+
+        return;
+    }
+
+    public static int[] addAndReturn(int[])
+    {
+        int $stack1, $stack2;
+        int[] a;
+
+        a := @parameter0: int[];
+
+        $stack1 = a[0];
+
+        $stack2 = $stack1 + 1;
+
+        a[0] = $stack2;
+
+        return a;
+    }
+}

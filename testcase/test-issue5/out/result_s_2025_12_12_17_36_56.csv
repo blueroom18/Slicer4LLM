@@ -1,0 +1,10 @@
+ID, Method, Class, Line, Source, Var
+-1, void <clinit>(), TreeAdd, <TreeAdd: int levels> = 0, 17, -1, (TreeAdd.levels:8:-1)
+-1, void main(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args), 33, -1, (i:7:-1)
+-1, void parseCmdLine(java.lang.String[]), TreeAdd, i = 0, 62, -1, (i:7:-1)
+-1, void parseCmdLine(java.lang.String[]), TreeAdd, $stack3 = lengthof args, 65, -1, (stack3:7:-1)
+-1, void parseCmdLine(java.lang.String[]), TreeAdd, if i >= $stack3 goto $stack4 = <TreeAdd: int levels>, 65, -1, (stack4:9:-1)
+-1, void parseCmdLine(java.lang.String[]), TreeAdd, $stack4 = <TreeAdd: int levels>, 90, -1, (stack4:9:-1)
+-1, void parseCmdLine(java.lang.String[]), TreeAdd, if $stack4 != 0 goto return, 90, -1, (:10:-1)
+-1, void parseCmdLine(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void usage()>(), 91, -1, (:10:-1)
+-1, void usage(), TreeAdd, $stack0 = <java.lang.System: java.io.PrintStream err>, 99, -1, (:11:-1)

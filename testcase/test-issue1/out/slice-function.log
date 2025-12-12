@@ -1,0 +1,3 @@
+Function Call Graph:
+---------------------
+<Main: void main(java.lang.String[])> @ Main:7 [T1] <ENTRY> --> <Main: int[] addAndReturn(int[])> @ Main:17 [T1] | call-sites: Main:7

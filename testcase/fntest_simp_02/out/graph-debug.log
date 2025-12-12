@@ -12,4 +12,4 @@ SLF4J: Actual binding is of type [org.slf4j.impl.SimpleLoggerFactory]
 [main] INFO DynamicControlFlowGraph - createDCFG (86): Trace size: 10
 [main] INFO DynamicControlFlowGraph - createDCFG (96): Progress: 0/10 (0), time: 0.0
 [main] INFO Slicer - main (270): Finished graph construction
-[main] INFO Slicer - terminate (492): Time: 0.362719878
+[main] INFO Slicer - terminate (492): Time: 0.391107524

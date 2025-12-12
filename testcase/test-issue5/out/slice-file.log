@@ -1,0 +1,69 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer4Function/Slicer4LLM/Slicer4J/Slicer4J/target/slicer4j-jar-with-dependencies.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer4Function/Slicer4LLM/Slicer4J/Slicer4J/target/lib/slf4j-simple-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.SimpleLoggerFactory]
+[main] INFO Slicer - main (216): Started Slicer4J
+[main] INFO Slicer - main (261): Reading trace
+[main] INFO Parser - expandTrace (102): Abs path for static-log /home/zzh/Research/slicer4Function/Slicer4LLM/testcase/test-issue5/out/static-log.log
+[main] INFO Parser - expandTrace (156): Done parsing
+[main] WARN Parser - readFile (66): Writing out trace file is disabled!
+[main] INFO Slicer - main (266): Started graph construction
+[main] INFO DynamicControlFlowGraph - createDCFG (86): Trace size: 22
+[main] INFO DynamicControlFlowGraph - createDCFG (96): Progress: 0/22 (0), time: 0.0
+[main] INFO Slicer - main (270): Finished graph construction
+[main] INFO Slicer - setBackwardSlicePositions (125): backwardSlicePositions: 10
+[main] INFO SliceJava - slice (47): Next slice: 10, void parseCmdLine(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void usage()>():THREAD:1:LINENO:91:FILE:TreeAdd
+[main] INFO SliceJava - slice (48): Current slice size: 0
+[main] INFO SlicePrinter - printSlices (344): Printing dynamic slice:
+[main] INFO SlicePrinter - printSlices (348): Pair 0, void <clinit>(), TreeAdd, <TreeAdd: int levels> = 0:THREAD:1:LINENO:17:FILE:TreeAdd,(:0:-1)   from:Pair 8, void parseCmdLine(java.lang.String[]), TreeAdd, $stack4 = <TreeAdd: int levels>:THREAD:1:LINENO:90:FILE:TreeAdd,(TreeAdd.levels:8:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 4, void main(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args):THREAD:1:LINENO:33:FILE:TreeAdd,(:4:-1)   from:Pair 7, void parseCmdLine(java.lang.String[]), TreeAdd, if i >= $stack3 goto $stack4 = <TreeAdd: int levels>:THREAD:1:LINENO:65:FILE:TreeAdd,(i:7:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 4, void main(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args):THREAD:1:LINENO:33:FILE:TreeAdd,(:4:-1)   from:Pair 6, void parseCmdLine(java.lang.String[]), TreeAdd, $stack3 = lengthof args:THREAD:1:LINENO:65:FILE:TreeAdd,(args:6:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 4, void main(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args):THREAD:1:LINENO:33:FILE:TreeAdd,(:4:-1)   from:Pair 8, void parseCmdLine(java.lang.String[]), TreeAdd, $stack4 = <TreeAdd: int levels>:THREAD:1:LINENO:90:FILE:TreeAdd,(TreeAdd.levels:8:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 4, void main(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args):THREAD:1:LINENO:33:FILE:TreeAdd,(:4:-1)   from:Pair 5, void parseCmdLine(java.lang.String[]), TreeAdd, i = 0:THREAD:1:LINENO:62:FILE:TreeAdd,(:5:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 5, void parseCmdLine(java.lang.String[]), TreeAdd, i = 0:THREAD:1:LINENO:62:FILE:TreeAdd,(:5:-1)   from:Pair 7, void parseCmdLine(java.lang.String[]), TreeAdd, if i >= $stack3 goto $stack4 = <TreeAdd: int levels>:THREAD:1:LINENO:65:FILE:TreeAdd,(i:7:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 6, void parseCmdLine(java.lang.String[]), TreeAdd, $stack3 = lengthof args:THREAD:1:LINENO:65:FILE:TreeAdd,(args:6:-1)   from:Pair 7, void parseCmdLine(java.lang.String[]), TreeAdd, if i >= $stack3 goto $stack4 = <TreeAdd: int levels>:THREAD:1:LINENO:65:FILE:TreeAdd,(stack3:7:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 7, void parseCmdLine(java.lang.String[]), TreeAdd, if i >= $stack3 goto $stack4 = <TreeAdd: int levels>:THREAD:1:LINENO:65:FILE:TreeAdd,(i:7:-1)   from:Pair 9, void parseCmdLine(java.lang.String[]), TreeAdd, if $stack4 != 0 goto return:THREAD:1:LINENO:90:FILE:TreeAdd,(stack4:9:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 8, void parseCmdLine(java.lang.String[]), TreeAdd, $stack4 = <TreeAdd: int levels>:THREAD:1:LINENO:90:FILE:TreeAdd,(TreeAdd.levels:8:-1)   from:Pair 9, void parseCmdLine(java.lang.String[]), TreeAdd, if $stack4 != 0 goto return:THREAD:1:LINENO:90:FILE:TreeAdd,(stack4:9:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 9, void parseCmdLine(java.lang.String[]), TreeAdd, if $stack4 != 0 goto return:THREAD:1:LINENO:90:FILE:TreeAdd,(stack4:9:-1)   from:Pair 10, void parseCmdLine(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void usage()>():THREAD:1:LINENO:91:FILE:TreeAdd,(:10:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 10, void parseCmdLine(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void usage()>():THREAD:1:LINENO:91:FILE:TreeAdd,(:10:-1)   from:Pair 10, void parseCmdLine(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void usage()>():THREAD:1:LINENO:91:FILE:TreeAdd,(:10:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 10, void parseCmdLine(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void usage()>():THREAD:1:LINENO:91:FILE:TreeAdd,(:10:-1)   from:Pair 11, void usage(), TreeAdd, $stack0 = <java.lang.System: java.io.PrintStream err>:THREAD:1:LINENO:99:FILE:TreeAdd,(java.lang.System.err:11:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 11, void usage(), TreeAdd, $stack0 = <java.lang.System: java.io.PrintStream err>:THREAD:1:LINENO:99:FILE:TreeAdd,(java.lang.System.err:11:-1)   from:Pair 10, void parseCmdLine(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void usage()>():THREAD:1:LINENO:91:FILE:TreeAdd,(:11:-1)
+[main] INFO SlicePrinter - printSlices (350): Printing static slice:
+[main] INFO SlicePrinter - printSlices (355): <TreeAdd: void <clinit>()>:17--1:<TreeAdd: int levels> = 0   from:Pair 8, void parseCmdLine(java.lang.String[]), TreeAdd, $stack4 = <TreeAdd: int levels>:THREAD:1:LINENO:90:FILE:TreeAdd,(TreeAdd.levels:8:-1)
+[main] INFO SlicePrinter - printSlices (355): <TreeAdd: void main(java.lang.String[])>:33--1:staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args)   from:Pair 7, void parseCmdLine(java.lang.String[]), TreeAdd, if i >= $stack3 goto $stack4 = <TreeAdd: int levels>:THREAD:1:LINENO:65:FILE:TreeAdd,(i:7:-1)
+[main] INFO SlicePrinter - printSlices (355): <TreeAdd: void main(java.lang.String[])>:33--1:staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args)   from:Pair 6, void parseCmdLine(java.lang.String[]), TreeAdd, $stack3 = lengthof args:THREAD:1:LINENO:65:FILE:TreeAdd,(args:6:-1)
+[main] INFO SlicePrinter - printSlices (355): <TreeAdd: void main(java.lang.String[])>:33--1:staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args)   from:Pair 8, void parseCmdLine(java.lang.String[]), TreeAdd, $stack4 = <TreeAdd: int levels>:THREAD:1:LINENO:90:FILE:TreeAdd,(TreeAdd.levels:8:-1)
+[main] INFO SlicePrinter - printSlices (355): <TreeAdd: void main(java.lang.String[])>:33--1:staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args)   from:Pair 5, void parseCmdLine(java.lang.String[]), TreeAdd, i = 0:THREAD:1:LINENO:62:FILE:TreeAdd,(:5:-1)
+[main] INFO SlicePrinter - printSlices (355): <TreeAdd: void parseCmdLine(java.lang.String[])>:62--1:i = 0   from:Pair 7, void parseCmdLine(java.lang.String[]), TreeAdd, if i >= $stack3 goto $stack4 = <TreeAdd: int levels>:THREAD:1:LINENO:65:FILE:TreeAdd,(i:7:-1)
+[main] INFO SlicePrinter - printSlices (355): <TreeAdd: void parseCmdLine(java.lang.String[])>:65--1:$stack3 = lengthof args   from:Pair 7, void parseCmdLine(java.lang.String[]), TreeAdd, if i >= $stack3 goto $stack4 = <TreeAdd: int levels>:THREAD:1:LINENO:65:FILE:TreeAdd,(stack3:7:-1)
+[main] INFO SlicePrinter - printSlices (355): <TreeAdd: void parseCmdLine(java.lang.String[])>:65--1:if i >= $stack3 goto $stack4 = <TreeAdd: int levels>   from:Pair 9, void parseCmdLine(java.lang.String[]), TreeAdd, if $stack4 != 0 goto return:THREAD:1:LINENO:90:FILE:TreeAdd,(stack4:9:-1)
+[main] INFO SlicePrinter - printSlices (355): <TreeAdd: void parseCmdLine(java.lang.String[])>:90--1:$stack4 = <TreeAdd: int levels>   from:Pair 9, void parseCmdLine(java.lang.String[]), TreeAdd, if $stack4 != 0 goto return:THREAD:1:LINENO:90:FILE:TreeAdd,(stack4:9:-1)
+[main] INFO SlicePrinter - printSlices (355): <TreeAdd: void parseCmdLine(java.lang.String[])>:90--1:if $stack4 != 0 goto return   from:Pair 10, void parseCmdLine(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void usage()>():THREAD:1:LINENO:91:FILE:TreeAdd,(:10:-1)
+[main] INFO SlicePrinter - printSlices (355): <TreeAdd: void parseCmdLine(java.lang.String[])>:91--1:staticinvoke <TreeAdd: void usage()>()   from:Pair 10, void parseCmdLine(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void usage()>():THREAD:1:LINENO:91:FILE:TreeAdd,(:10:-1)
+[main] INFO SlicePrinter - printSlices (355): <TreeAdd: void parseCmdLine(java.lang.String[])>:91--1:staticinvoke <TreeAdd: void usage()>()   from:Pair 11, void usage(), TreeAdd, $stack0 = <java.lang.System: java.io.PrintStream err>:THREAD:1:LINENO:99:FILE:TreeAdd,(java.lang.System.err:11:-1)
+[main] INFO SlicePrinter - printSlices (355): <TreeAdd: void usage()>:99--1:$stack0 = <java.lang.System: java.io.PrintStream err>   from:Pair 10, void parseCmdLine(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void usage()>():THREAD:1:LINENO:91:FILE:TreeAdd,(:11:-1)
+[main] INFO SlicePrinter - printSliceGraph (361): Graph:
+[main] INFO SlicePrinter - printSliceGraph (365): 8 --> 0
+[main] INFO SlicePrinter - printSliceGraph (365): 8 --> 4
+[main] INFO SlicePrinter - printSliceGraph (365): 7 --> 4
+[main] INFO SlicePrinter - printSliceGraph (365): 7 --> 5
+[main] INFO SlicePrinter - printSliceGraph (365): 7 --> 6
+[main] INFO SlicePrinter - printSliceGraph (365): 6 --> 4
+[main] INFO SlicePrinter - printSliceGraph (365): 5 --> 4
+[main] INFO SlicePrinter - printSliceGraph (365): 9 --> 7
+[main] INFO SlicePrinter - printSliceGraph (365): 9 --> 8
+[main] INFO SlicePrinter - printSliceGraph (365): 10 --> 9
+[main] INFO SlicePrinter - printSliceGraph (365): 10 --> 11
+[main] INFO SlicePrinter - printSliceGraph (365): 11 --> 10
+[main] INFO SlicePrinter - printSliceGraph (368): Graph End
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - input  file:///tmp/GraphvizJava/DotEngine8040174394554768419/dotfile.dot
+[main] INFO guru.nidi.graphviz.service.CommandLineExecutor - executing command [/bin/sh, -c, dot -Kdot -Tpdf  /tmp/GraphvizJava/DotEngine8040174394554768419/dotfile.dot -ooutfile.pdf]
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - output file:///tmp/GraphvizJava/DotEngine8040174394554768419/outfile.pdf
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - input  file:///tmp/GraphvizJava/DotEngine8065621099037818865/dotfile.dot
+[main] INFO guru.nidi.graphviz.service.CommandLineExecutor - executing command [/bin/sh, -c, dot -Kdot -Tpdf  /tmp/GraphvizJava/DotEngine8065621099037818865/dotfile.dot -ooutfile.pdf]
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - output file:///tmp/GraphvizJava/DotEngine8065621099037818865/outfile.pdf
+[main] INFO SlicePrinter - printSliceWithDependencies (299): toPrintMap is {0=[(TreeAdd:17)  <TreeAdd: int levels> = 0 <---- TreeAdd:90], 2147483646=[(TreeAdd:91)  staticinvoke <TreeAdd: void usage()>() <---- TreeAdd:91], 4=[(TreeAdd:33)  staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args) <---- TreeAdd:65, (TreeAdd:33)  staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args) <---- TreeAdd:65, (TreeAdd:33)  staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args) <---- TreeAdd:90, (TreeAdd:33)  staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args) <---- TreeAdd:62], 5=[(TreeAdd:62)  i = 0 <---- TreeAdd:65], 6=[(TreeAdd:65)  $stack3 = lengthof args <---- TreeAdd:65], 7=[(TreeAdd:65)  if i >= $stack3  <---- TreeAdd:90], 8=[(TreeAdd:90)  $stack4 = <TreeAdd: int levels> <---- TreeAdd:90], 9=[(TreeAdd:90)  if $stack4 != 0  <---- TreeAdd:91], 10=[(TreeAdd:91)  staticinvoke <TreeAdd: void usage()>() <---- TreeAdd:99], 11=[(TreeAdd:99)  $stack0 = <java.lang.System: java.io.PrintStream err> <---- TreeAdd:91]}
+[main] INFO SlicePrinter - printToCSV (395): Number of lines: 9
+[main] INFO Slicer - main (379): Slice size: 13
+[main] INFO Slicer - terminate (492): Time: 0.640680576

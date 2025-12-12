@@ -1,0 +1,72 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer4Function/Slicer4LLM/Slicer4J/Slicer4J/target/slicer4j-jar-with-dependencies.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer4Function/Slicer4LLM/Slicer4J/Slicer4J/target/lib/slf4j-simple-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.SimpleLoggerFactory]
+[main] INFO Slicer - main (216): Started Slicer4J
+[main] INFO Slicer - main (261): Reading trace
+[main] INFO Parser - expandTrace (102): Abs path for static-log /home/zzh/Research/slicer4Function/Slicer4LLM/testcase/test-issue1/out/static-log.log
+[main] INFO Parser - expandTrace (156): Done parsing
+[main] WARN Parser - readFile (66): Writing out trace file is disabled!
+[main] INFO Slicer - main (266): Started graph construction
+[main] INFO DynamicControlFlowGraph - createDCFG (86): Trace size: 17
+[main] INFO DynamicControlFlowGraph - createDCFG (96): Progress: 0/17 (0), time: 0.0
+[main] INFO Slicer - main (270): Finished graph construction
+[main] INFO Slicer - setBackwardSlicePositions (125): backwardSlicePositions: 8
+[main] INFO SliceJava - slice (47): Next slice: 8, void main(java.lang.String[]), Main, staticinvoke <Main: void add(int[])>($stack3):THREAD:1:LINENO:8:FILE:Main
+[main] INFO SliceJava - slice (48): Current slice size: 0
+[main] INFO SlicePrinter - printSlices (344): Printing dynamic slice:
+[main] INFO SlicePrinter - printSlices (348): Pair 0, void main(java.lang.String[]), Main, $stack2 = newarray (int)[2]:THREAD:1:LINENO:6:FILE:Main,(:0:-1)   from:Pair 7, int[] addAndReturn(int[]), Main, return a:THREAD:1:LINENO:18:FILE:Main,(a:7:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 1, void main(java.lang.String[]), Main, $stack2[0] = 0:THREAD:1:LINENO:6:FILE:Main,(:1:-1)   from:Pair 7, int[] addAndReturn(int[]), Main, return a:THREAD:1:LINENO:18:FILE:Main,(a:7:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 2, void main(java.lang.String[]), Main, $stack2[1] = 1:THREAD:1:LINENO:6:FILE:Main,(:2:-1)   from:Pair 4, int[] addAndReturn(int[]), Main, $stack1 = a[0]:THREAD:1:LINENO:17:FILE:Main,(a:4:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 2, void main(java.lang.String[]), Main, $stack2[1] = 1:THREAD:1:LINENO:6:FILE:Main,(:2:-1)   from:Pair 7, int[] addAndReturn(int[]), Main, return a:THREAD:1:LINENO:18:FILE:Main,(a:7:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 3, void main(java.lang.String[]), Main, $stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2):THREAD:1:LINENO:7:FILE:Main,(:3:-1)   from:Pair 6, int[] addAndReturn(int[]), Main, a[0] = $stack2:THREAD:1:LINENO:17:FILE:Main,(stack2:6:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 3, void main(java.lang.String[]), Main, $stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2):THREAD:1:LINENO:7:FILE:Main,(:3:-1)   from:Pair 5, int[] addAndReturn(int[]), Main, $stack2 = $stack1 + 1:THREAD:1:LINENO:17:FILE:Main,(stack1:5:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 3, void main(java.lang.String[]), Main, $stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2):THREAD:1:LINENO:7:FILE:Main,(:3:-1)   from:Pair 4, int[] addAndReturn(int[]), Main, $stack1 = a[0]:THREAD:1:LINENO:17:FILE:Main,(a:4:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 3, void main(java.lang.String[]), Main, $stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2):THREAD:1:LINENO:7:FILE:Main,(:3:-1)   from:Pair 7, int[] addAndReturn(int[]), Main, return a:THREAD:1:LINENO:18:FILE:Main,(a:7:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 4, int[] addAndReturn(int[]), Main, $stack1 = a[0]:THREAD:1:LINENO:17:FILE:Main,(a:4:-1)   from:Pair 5, int[] addAndReturn(int[]), Main, $stack2 = $stack1 + 1:THREAD:1:LINENO:17:FILE:Main,(stack1:5:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 5, int[] addAndReturn(int[]), Main, $stack2 = $stack1 + 1:THREAD:1:LINENO:17:FILE:Main,(stack1:5:-1)   from:Pair 6, int[] addAndReturn(int[]), Main, a[0] = $stack2:THREAD:1:LINENO:17:FILE:Main,(stack2:6:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 6, int[] addAndReturn(int[]), Main, a[0] = $stack2:THREAD:1:LINENO:17:FILE:Main,(stack2:6:-1)   from:Pair 7, int[] addAndReturn(int[]), Main, return a:THREAD:1:LINENO:18:FILE:Main,(a:7:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 7, int[] addAndReturn(int[]), Main, return a:THREAD:1:LINENO:18:FILE:Main,(a:7:-1)   from:Pair 8, void main(java.lang.String[]), Main, staticinvoke <Main: void add(int[])>($stack3):THREAD:1:LINENO:8:FILE:Main,(stack3:8:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 8, void main(java.lang.String[]), Main, staticinvoke <Main: void add(int[])>($stack3):THREAD:1:LINENO:8:FILE:Main,(:8:-1)   from:Pair 12, void add(int[]), Main, return:THREAD:1:LINENO:14:FILE:Main,(:12:-1)
+[main] INFO SlicePrinter - printSlices (348): Pair 8, void main(java.lang.String[]), Main, staticinvoke <Main: void add(int[])>($stack3):THREAD:1:LINENO:8:FILE:Main,(stack3:8:-1)   from:Pair 8, void main(java.lang.String[]), Main, staticinvoke <Main: void add(int[])>($stack3):THREAD:1:LINENO:8:FILE:Main,(:8:-1)
+[main] INFO SlicePrinter - printSlices (350): Printing static slice:
+[main] INFO SlicePrinter - printSlices (355): <Main: void main(java.lang.String[])>:6--1:$stack2 = newarray (int)[2]   from:Pair 7, int[] addAndReturn(int[]), Main, return a:THREAD:1:LINENO:18:FILE:Main,(a:7:-1)
+[main] INFO SlicePrinter - printSlices (355): <Main: void main(java.lang.String[])>:6--1:$stack2[0] = 0   from:Pair 7, int[] addAndReturn(int[]), Main, return a:THREAD:1:LINENO:18:FILE:Main,(a:7:-1)
+[main] INFO SlicePrinter - printSlices (355): <Main: void main(java.lang.String[])>:6--1:$stack2[1] = 1   from:Pair 4, int[] addAndReturn(int[]), Main, $stack1 = a[0]:THREAD:1:LINENO:17:FILE:Main,(a:4:-1)
+[main] INFO SlicePrinter - printSlices (355): <Main: void main(java.lang.String[])>:6--1:$stack2[1] = 1   from:Pair 7, int[] addAndReturn(int[]), Main, return a:THREAD:1:LINENO:18:FILE:Main,(a:7:-1)
+[main] INFO SlicePrinter - printSlices (355): <Main: void main(java.lang.String[])>:7--1:$stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2)   from:Pair 6, int[] addAndReturn(int[]), Main, a[0] = $stack2:THREAD:1:LINENO:17:FILE:Main,(stack2:6:-1)
+[main] INFO SlicePrinter - printSlices (355): <Main: void main(java.lang.String[])>:7--1:$stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2)   from:Pair 5, int[] addAndReturn(int[]), Main, $stack2 = $stack1 + 1:THREAD:1:LINENO:17:FILE:Main,(stack1:5:-1)
+[main] INFO SlicePrinter - printSlices (355): <Main: void main(java.lang.String[])>:7--1:$stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2)   from:Pair 4, int[] addAndReturn(int[]), Main, $stack1 = a[0]:THREAD:1:LINENO:17:FILE:Main,(a:4:-1)
+[main] INFO SlicePrinter - printSlices (355): <Main: void main(java.lang.String[])>:7--1:$stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2)   from:Pair 7, int[] addAndReturn(int[]), Main, return a:THREAD:1:LINENO:18:FILE:Main,(a:7:-1)
+[main] INFO SlicePrinter - printSlices (355): <Main: int[] addAndReturn(int[])>:17--1:$stack1 = a[0]   from:Pair 5, int[] addAndReturn(int[]), Main, $stack2 = $stack1 + 1:THREAD:1:LINENO:17:FILE:Main,(stack1:5:-1)
+[main] INFO SlicePrinter - printSlices (355): <Main: int[] addAndReturn(int[])>:17--1:$stack2 = $stack1 + 1   from:Pair 6, int[] addAndReturn(int[]), Main, a[0] = $stack2:THREAD:1:LINENO:17:FILE:Main,(stack2:6:-1)
+[main] INFO SlicePrinter - printSlices (355): <Main: int[] addAndReturn(int[])>:17--1:a[0] = $stack2   from:Pair 7, int[] addAndReturn(int[]), Main, return a:THREAD:1:LINENO:18:FILE:Main,(a:7:-1)
+[main] INFO SlicePrinter - printSlices (355): <Main: int[] addAndReturn(int[])>:18--1:return a   from:Pair 8, void main(java.lang.String[]), Main, staticinvoke <Main: void add(int[])>($stack3):THREAD:1:LINENO:8:FILE:Main,(stack3:8:-1)
+[main] INFO SlicePrinter - printSlices (355): <Main: void main(java.lang.String[])>:8--1:staticinvoke <Main: void add(int[])>($stack3)   from:Pair 12, void add(int[]), Main, return:THREAD:1:LINENO:14:FILE:Main,(:12:-1)
+[main] INFO SlicePrinter - printSlices (355): <Main: void main(java.lang.String[])>:8--1:staticinvoke <Main: void add(int[])>($stack3)   from:Pair 8, void main(java.lang.String[]), Main, staticinvoke <Main: void add(int[])>($stack3):THREAD:1:LINENO:8:FILE:Main,(:8:-1)
+[main] INFO SlicePrinter - printSliceGraph (361): Graph:
+[main] INFO SlicePrinter - printSliceGraph (365): 7 --> 0
+[main] INFO SlicePrinter - printSliceGraph (365): 7 --> 1
+[main] INFO SlicePrinter - printSliceGraph (365): 7 --> 2
+[main] INFO SlicePrinter - printSliceGraph (365): 7 --> 3
+[main] INFO SlicePrinter - printSliceGraph (365): 7 --> 6
+[main] INFO SlicePrinter - printSliceGraph (365): 4 --> 2
+[main] INFO SlicePrinter - printSliceGraph (365): 4 --> 3
+[main] INFO SlicePrinter - printSliceGraph (365): 6 --> 3
+[main] INFO SlicePrinter - printSliceGraph (365): 6 --> 5
+[main] INFO SlicePrinter - printSliceGraph (365): 5 --> 3
+[main] INFO SlicePrinter - printSliceGraph (365): 5 --> 4
+[main] INFO SlicePrinter - printSliceGraph (365): 8 --> 7
+[main] INFO SlicePrinter - printSliceGraph (365): 12 --> 8
+[main] INFO SlicePrinter - printSliceGraph (368): Graph End
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - input  file:///tmp/GraphvizJava/DotEngine8908110217539163164/dotfile.dot
+[main] INFO guru.nidi.graphviz.service.CommandLineExecutor - executing command [/bin/sh, -c, dot -Kdot -Tpdf  /tmp/GraphvizJava/DotEngine8908110217539163164/dotfile.dot -ooutfile.pdf]
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - output file:///tmp/GraphvizJava/DotEngine8908110217539163164/outfile.pdf
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - input  file:///tmp/GraphvizJava/DotEngine4894515023188095299/dotfile.dot
+[main] INFO guru.nidi.graphviz.service.CommandLineExecutor - executing command [/bin/sh, -c, dot -Kdot -Tpdf  /tmp/GraphvizJava/DotEngine4894515023188095299/dotfile.dot -ooutfile.pdf]
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - output file:///tmp/GraphvizJava/DotEngine4894515023188095299/outfile.pdf
+[main] INFO SlicePrinter - printSliceWithDependencies (299): toPrintMap is {0=[(Main:6)  $stack2 = newarray (int)[2] <---- Main:18], 1=[(Main:6)  $stack2[0] = 0 <---- Main:18], 2147483646=[(Main:8)  staticinvoke <Main: void add(int[])>($stack3) <---- Main:8], 2=[(Main:6)  $stack2[1] = 1 <---- Main:17, (Main:6)  $stack2[1] = 1 <---- Main:18], 3=[(Main:7)  $stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2) <---- Main:17, (Main:7)  $stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2) <---- Main:17, (Main:7)  $stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2) <---- Main:17, (Main:7)  $stack3 = staticinvoke <Main: int[] addAndReturn(int[])>($stack2) <---- Main:18], 4=[(Main:17)  $stack1 = a[0] <---- Main:17], 5=[(Main:17)  $stack2 = $stack1 + 1 <---- Main:17], 6=[(Main:17)  a[0] = $stack2 <---- Main:18], 7=[(Main:18)  return a <---- Main:8], 8=[(Main:8)  staticinvoke <Main: void add(int[])>($stack3) <---- Main:14]}
+[main] INFO SlicePrinter - printToCSV (395): Number of lines: 9
+[main] INFO Slicer - main (379): Slice size: 14
+[main] INFO Slicer - terminate (492): Time: 0.633763032

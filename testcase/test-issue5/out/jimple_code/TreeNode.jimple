@@ -1,0 +1,202 @@
+class TreeNode extends java.lang.Object
+{
+    private int value;
+    private TreeNode left;
+    private TreeNode right;
+
+    void <init>(int, TreeNode, TreeNode)
+    {
+        TreeNode this, l, r;
+        int v;
+
+        this := @this: TreeNode;
+
+        v := @parameter0: int;
+
+        l := @parameter1: TreeNode;
+
+        r := @parameter2: TreeNode;
+
+        specialinvoke this.<java.lang.Object: void <init>()>();
+
+        this.<TreeNode: int value> = 0;
+
+        this.<TreeNode: TreeNode left> = null;
+
+        this.<TreeNode: TreeNode right> = null;
+
+        this.<TreeNode: int value> = v;
+
+        this.<TreeNode: TreeNode left> = l;
+
+        this.<TreeNode: TreeNode right> = r;
+
+        return;
+    }
+
+    void <init>(TreeNode, TreeNode)
+    {
+        TreeNode this, l, r;
+
+        this := @this: TreeNode;
+
+        l := @parameter0: TreeNode;
+
+        r := @parameter1: TreeNode;
+
+        specialinvoke this.<TreeNode: void <init>(int,TreeNode,TreeNode)>(1, l, r);
+
+        return;
+    }
+
+    void <init>()
+    {
+        TreeNode this;
+
+        this := @this: TreeNode;
+
+        specialinvoke this.<TreeNode: void <init>(int,TreeNode,TreeNode)>(1, null, null);
+
+        return;
+    }
+
+    void <init>(int)
+    {
+        TreeNode this, $stack2, $stack4;
+        int levels, $stack3, $stack5;
+        java.lang.RuntimeException $stack6;
+
+        this := @this: TreeNode;
+
+        levels := @parameter0: int;
+
+        specialinvoke this.<java.lang.Object: void <init>()>();
+
+        this.<TreeNode: int value> = 0;
+
+        this.<TreeNode: TreeNode left> = null;
+
+        this.<TreeNode: TreeNode right> = null;
+
+        this.<TreeNode: int value> = 1;
+
+        if levels > 1 goto label2;
+
+        if levels > 0 goto label1;
+
+        $stack6 = new java.lang.RuntimeException;
+
+        specialinvoke $stack6.<java.lang.RuntimeException: void <init>(java.lang.String)>("Number of levels must be positive no.");
+
+        throw $stack6;
+
+     label1:
+        this.<TreeNode: TreeNode left> = null;
+
+        this.<TreeNode: TreeNode right> = null;
+
+        goto label3;
+
+     label2:
+        $stack2 = new TreeNode;
+
+        $stack3 = levels - 1;
+
+        specialinvoke $stack2.<TreeNode: void <init>(int)>($stack3);
+
+        this.<TreeNode: TreeNode left> = $stack2;
+
+        $stack4 = new TreeNode;
+
+        $stack5 = levels - 1;
+
+        specialinvoke $stack4.<TreeNode: void <init>(int)>($stack5);
+
+        this.<TreeNode: TreeNode right> = $stack4;
+
+     label3:
+        return;
+    }
+
+    void setChildren(TreeNode, TreeNode)
+    {
+        TreeNode this, l, r;
+
+        this := @this: TreeNode;
+
+        l := @parameter0: TreeNode;
+
+        r := @parameter1: TreeNode;
+
+        this.<TreeNode: TreeNode left> = l;
+
+        this.<TreeNode: TreeNode right> = r;
+
+        return;
+    }
+
+    static TreeNode createTree(int)
+    {
+        TreeNode $stack2, $stack4, $stack6;
+        int levels, $stack3, $stack5;
+
+        levels := @parameter0: int;
+
+        if levels != 0 goto label1;
+
+        return null;
+
+     label1:
+        $stack2 = new TreeNode;
+
+        specialinvoke $stack2.<TreeNode: void <init>()>();
+
+        $stack3 = levels - 1;
+
+        $stack4 = staticinvoke <TreeNode: TreeNode createTree(int)>($stack3);
+
+        $stack2.<TreeNode: TreeNode left> = $stack4;
+
+        $stack5 = levels - 1;
+
+        $stack6 = staticinvoke <TreeNode: TreeNode createTree(int)>($stack5);
+
+        $stack2.<TreeNode: TreeNode right> = $stack6;
+
+        return $stack2;
+    }
+
+    int addTree()
+    {
+        TreeNode this, $stack2, $stack3, $stack4, $stack7;
+        int $stack5, $stack8, total;
+
+        this := @this: TreeNode;
+
+        total = this.<TreeNode: int value>;
+
+        $stack2 = this.<TreeNode: TreeNode left>;
+
+        if $stack2 == null goto label1;
+
+        $stack7 = this.<TreeNode: TreeNode left>;
+
+        $stack8 = virtualinvoke $stack7.<TreeNode: int addTree()>();
+
+        total = total + $stack8;
+
+     label1:
+        $stack3 = this.<TreeNode: TreeNode right>;
+
+        if $stack3 == null goto label2;
+
+        $stack4 = this.<TreeNode: TreeNode right>;
+
+        $stack5 = virtualinvoke $stack4.<TreeNode: int addTree()>();
+
+        total = total + $stack5;
+
+     label2:
+        return total;
+    }
+}

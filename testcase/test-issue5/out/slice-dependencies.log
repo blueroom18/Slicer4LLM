@@ -1,0 +1,14 @@
+Slice:
+---------------------
+(TreeAdd:17)  <TreeAdd: int levels> = 0 <---- TreeAdd:90
+(TreeAdd:33)  staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args) <---- TreeAdd:65
+(TreeAdd:33)  staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args) <---- TreeAdd:90
+(TreeAdd:33)  staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args) <---- TreeAdd:62
+(TreeAdd:62)  i = 0 <---- TreeAdd:65
+(TreeAdd:65)  $stack3 = lengthof args <---- TreeAdd:65
+(TreeAdd:65)  if i >= $stack3  <---- TreeAdd:90
+(TreeAdd:90)  $stack4 = <TreeAdd: int levels> <---- TreeAdd:90
+(TreeAdd:90)  if $stack4 != 0  <---- TreeAdd:91
+(TreeAdd:91)  staticinvoke <TreeAdd: void usage()>() <---- TreeAdd:99
+(TreeAdd:99)  $stack0 = <java.lang.System: java.io.PrintStream err> <---- TreeAdd:91
+(TreeAdd:91)  staticinvoke <TreeAdd: void usage()>() <---- TreeAdd:91

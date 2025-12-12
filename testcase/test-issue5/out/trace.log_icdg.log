@@ -1,0 +1,22 @@
+0, void <clinit>(), TreeAdd, <TreeAdd: int levels> = 0:THREAD:1:LINENO:17:FILE:TreeAdd:PRED:[]:SUCC:[1 (FLOW_EDGE)]:TID:1
+1, void <clinit>(), TreeAdd, <TreeAdd: boolean printResult> = 0:THREAD:1:LINENO:21:FILE:TreeAdd:PRED:[0 (FLOW_EDGE)]:SUCC:[2 (FLOW_EDGE)]:TID:1
+2, void <clinit>(), TreeAdd, <TreeAdd: boolean printMsgs> = 0:THREAD:1:LINENO:25:FILE:TreeAdd:PRED:[1 (FLOW_EDGE)]:SUCC:[3 (FLOW_EDGE)]:TID:1
+3, void <clinit>(), TreeAdd, return:THREAD:1:LINENO:25:FILE:TreeAdd:PRED:[2 (FLOW_EDGE)]:SUCC:[]:TID:1
+4, void main(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args):THREAD:1:LINENO:33:FILE:TreeAdd:PRED:[]:SUCC:[5 (CALL_EDGE)]:TID:1
+5, void parseCmdLine(java.lang.String[]), TreeAdd, i = 0:THREAD:1:LINENO:62:FILE:TreeAdd:PRED:[4 (CALL_EDGE)]:SUCC:[6 (FLOW_EDGE)]:TID:1
+6, void parseCmdLine(java.lang.String[]), TreeAdd, $stack3 = lengthof args:THREAD:1:LINENO:65:FILE:TreeAdd:PRED:[5 (FLOW_EDGE)]:SUCC:[7 (FLOW_EDGE)]:TID:1
+7, void parseCmdLine(java.lang.String[]), TreeAdd, if i >= $stack3 goto $stack4 = <TreeAdd: int levels>:THREAD:1:LINENO:65:FILE:TreeAdd:PRED:[6 (FLOW_EDGE)]:SUCC:[8 (FLOW_EDGE)]:TID:1
+8, void parseCmdLine(java.lang.String[]), TreeAdd, $stack4 = <TreeAdd: int levels>:THREAD:1:LINENO:90:FILE:TreeAdd:PRED:[7 (FLOW_EDGE)]:SUCC:[9 (FLOW_EDGE)]:TID:1
+9, void parseCmdLine(java.lang.String[]), TreeAdd, if $stack4 != 0 goto return:THREAD:1:LINENO:90:FILE:TreeAdd:PRED:[8 (FLOW_EDGE)]:SUCC:[10 (FLOW_EDGE)]:TID:1
+10, void parseCmdLine(java.lang.String[]), TreeAdd, staticinvoke <TreeAdd: void usage()>():THREAD:1:LINENO:91:FILE:TreeAdd:PRED:[9 (FLOW_EDGE)]:SUCC:[11 (CALL_EDGE)]:TID:1
+11, void usage(), TreeAdd, $stack0 = <java.lang.System: java.io.PrintStream err>:THREAD:1:LINENO:99:FILE:TreeAdd:PRED:[10 (CALL_EDGE)]:SUCC:[12 (FLOW_EDGE)]:TID:1
+12, void usage(), TreeAdd, virtualinvoke $stack0.<java.io.PrintStream: void println(java.lang.String)>("usage: java TreeAdd -l <levels> [-p] [-m] [-h]"):THREAD:1:LINENO:99:FILE:TreeAdd:PRED:[11 (FLOW_EDGE)]:SUCC:[13 (FLOW_EDGE)]:TID:1
+13, void usage(), TreeAdd, $stack1 = <java.lang.System: java.io.PrintStream err>:THREAD:1:LINENO:100:FILE:TreeAdd:PRED:[12 (FLOW_EDGE)]:SUCC:[14 (FLOW_EDGE)]:TID:1
+14, void usage(), TreeAdd, virtualinvoke $stack1.<java.io.PrintStream: void println(java.lang.String)>("    -l the number of levels in the tree"):THREAD:1:LINENO:100:FILE:TreeAdd:PRED:[13 (FLOW_EDGE)]:SUCC:[15 (FLOW_EDGE)]:TID:1
+15, void usage(), TreeAdd, $stack2 = <java.lang.System: java.io.PrintStream err>:THREAD:1:LINENO:101:FILE:TreeAdd:PRED:[14 (FLOW_EDGE)]:SUCC:[16 (FLOW_EDGE)]:TID:1
+16, void usage(), TreeAdd, virtualinvoke $stack2.<java.io.PrintStream: void println(java.lang.String)>("    -m (print informative messages)"):THREAD:1:LINENO:101:FILE:TreeAdd:PRED:[15 (FLOW_EDGE)]:SUCC:[17 (FLOW_EDGE)]:TID:1
+17, void usage(), TreeAdd, $stack3 = <java.lang.System: java.io.PrintStream err>:THREAD:1:LINENO:102:FILE:TreeAdd:PRED:[16 (FLOW_EDGE)]:SUCC:[18 (FLOW_EDGE)]:TID:1
+18, void usage(), TreeAdd, virtualinvoke $stack3.<java.io.PrintStream: void println(java.lang.String)>("    -p (print the result>)"):THREAD:1:LINENO:102:FILE:TreeAdd:PRED:[17 (FLOW_EDGE)]:SUCC:[19 (FLOW_EDGE)]:TID:1
+19, void usage(), TreeAdd, $stack4 = <java.lang.System: java.io.PrintStream err>:THREAD:1:LINENO:103:FILE:TreeAdd:PRED:[18 (FLOW_EDGE)]:SUCC:[20 (FLOW_EDGE)]:TID:1
+20, void usage(), TreeAdd, virtualinvoke $stack4.<java.io.PrintStream: void println(java.lang.String)>("    -h (this message)"):THREAD:1:LINENO:103:FILE:TreeAdd:PRED:[19 (FLOW_EDGE)]:SUCC:[21 (FLOW_EDGE)]:TID:1
+21, void usage(), TreeAdd, staticinvoke <java.lang.System: void exit(int)>(0):THREAD:1:LINENO:104:FILE:TreeAdd:PRED:[20 (FLOW_EDGE)]:SUCC:[]:TID:1

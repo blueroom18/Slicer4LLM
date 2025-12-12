@@ -1,0 +1,9 @@
+TreeAdd:17    1    0:<TreeAdd: int levels> = 0
+TreeAdd:33    1    4:staticinvoke <TreeAdd: void parseCmdLine(java.lang.String[])>(args)
+TreeAdd:62    1    5:i = 0
+TreeAdd:65    1    6:$stack3 = lengthof args
+TreeAdd:65    1    7:if i >= $stack3 goto $stack4 = <TreeAdd: int levels>
+TreeAdd:90    1    8:$stack4 = <TreeAdd: int levels>
+TreeAdd:90    1    9:if $stack4 != 0 goto return
+TreeAdd:91    1    10:staticinvoke <TreeAdd: void usage()>()
+TreeAdd:99    1    11:$stack0 = <java.lang.System: java.io.PrintStream err>

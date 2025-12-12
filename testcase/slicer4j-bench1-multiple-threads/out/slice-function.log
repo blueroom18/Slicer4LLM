@@ -1,6 +1,6 @@
 Function Call Graph:
 ---------------------
-<Bench: void main(java.lang.String[])> @ Bench:4 [T1] --> <Message: void <init>()> @ Message:47 [T1] | call-sites: Bench:4
-<Bench: void main(java.lang.String[])> @ Bench:4 [T1] --> <Consumer: void <init>(Message)> @ Consumer:35 [T1] | call-sites: Bench:6
-<Bench: void main(java.lang.String[])> @ Bench:4 [T1] --> <Consumer: void run()> @ Consumer:40 [T1] | call-sites: Bench:12
-<Bench: void main(java.lang.String[])> @ Bench:4 [T1] --> <Consumer: java.lang.String getProcessed()> @ Consumer:43 [T1] | call-sites: Bench:14
+<Bench: void main(java.lang.String[])> @ Bench:4 [T1] <ENTRY> --> <Message: void <init>()> @ Message:47 [T1] | call-sites: Bench:4
+<Bench: void main(java.lang.String[])> @ Bench:4 [T1] <ENTRY> --> <Consumer: void <init>(Message)> @ Consumer:35 [T1] | call-sites: Bench:6
+<Bench: void main(java.lang.String[])> @ Bench:4 [T1] <ENTRY> --> <Consumer: void run()> @ Consumer:40 [T1] | call-sites: Bench:12
+<Bench: void main(java.lang.String[])> @ Bench:4 [T1] <ENTRY> --> <Consumer: java.lang.String getProcessed()> @ Consumer:43 [T1] | call-sites: Bench:14

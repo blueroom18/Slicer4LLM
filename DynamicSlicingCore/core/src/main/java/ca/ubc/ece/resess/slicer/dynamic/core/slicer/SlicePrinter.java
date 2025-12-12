@@ -130,7 +130,7 @@ public class SlicePrinter {
         }
     }
 
-    public static void printFunctionCallGraph(String outDir, DynamicSlice dynamicSlice, DynamicControlFlowGraph icdg) {
+    public static void printFunctionCallGraph(String outDir, DynamicSlice dynamicSlice, DynamicControlFlowGraph icdg, Collection<Integer> entrySliceLines) {
         if (dynamicSlice == null || icdg == null) {
             AnalysisLogger.warn(true, "Cannot render call graph without slice or ICDG");
             return;
@@ -142,6 +142,7 @@ public class SlicePrinter {
             return;
         }
 
+        Set<String> entryNodeKeys = collectEntryNodeKeys(entrySliceLines, icdg);
         Map<String, CallGraphNode> nodes = new LinkedHashMap<>();
         Map<String, CallGraphEdge> edges = new LinkedHashMap<>();
 
@@ -167,8 +168,8 @@ public class SlicePrinter {
                     continue;
                 }
 
-                CallGraphNode srcNode = nodes.computeIfAbsent(CallGraphNode.createKey(sourceStmt), key -> CallGraphNode.from(sourceStmt));
-                CallGraphNode dstNode = nodes.computeIfAbsent(CallGraphNode.createKey(destStmt), key -> CallGraphNode.from(destStmt));
+                CallGraphNode srcNode = nodes.computeIfAbsent(CallGraphNode.createKey(sourceStmt), key -> CallGraphNode.from(sourceStmt, entryNodeKeys.contains(key)));
+                CallGraphNode dstNode = nodes.computeIfAbsent(CallGraphNode.createKey(destStmt), key -> CallGraphNode.from(destStmt, entryNodeKeys.contains(key)));
                 CallGraphEdge callEdge = edges.computeIfAbsent(CallGraphEdge.createKey(srcNode, dstNode), key -> new CallGraphEdge(srcNode, dstNode));
                 callEdge.addCallSite(sourceStmt);
             }
@@ -190,6 +191,24 @@ public class SlicePrinter {
             lines.add(entry.getO2().getO1().getLineNo());
         }
         return lines;
+    }
+
+    private static Set<String> collectEntryNodeKeys(Collection<Integer> entrySliceLines, DynamicControlFlowGraph icdg) {
+        Set<String> entryKeys = new HashSet<>();
+        if (entrySliceLines == null) {
+            return entryKeys;
+        }
+        for (Integer line : entrySliceLines) {
+            if (line == null) {
+                continue;
+            }
+            StatementInstance stmt = icdg.mapNoUnits(line);
+            if (stmt == null) {
+                continue;
+            }
+            entryKeys.add(CallGraphNode.createKey(stmt));
+        }
+        return entryKeys;
     }
 
     private static void writeEmptyCallGraphLog(String outDir, String reason) {
@@ -422,17 +441,19 @@ public class SlicePrinter {
         private final String methodSignature;
         private final String location;
         private final String threadLabel;
+        private final boolean entryPoint;
 
-        private CallGraphNode(String key, StatementInstance stmt) {
+        private CallGraphNode(String key, StatementInstance stmt, boolean entryPoint) {
             this.key = key;
             this.nodeId = "cg_" + Integer.toHexString(key.hashCode());
             this.methodSignature = stmt.getMethod().getSignature();
             this.location = formatLocation(stmt);
             this.threadLabel = formatThreadId(stmt.getThreadID());
+            this.entryPoint = entryPoint;
         }
 
-        static CallGraphNode from(StatementInstance stmt) {
-            return new CallGraphNode(createKey(stmt), stmt);
+        static CallGraphNode from(StatementInstance stmt, boolean entryPoint) {
+            return new CallGraphNode(createKey(stmt), stmt, entryPoint);
         }
 
         static String createKey(StatementInstance stmt) {
@@ -446,11 +467,21 @@ public class SlicePrinter {
         }
 
         String getGraphLabel() {
-            return methodSignature + "\n" + location + "\n[" + threadLabel + "]";
+            StringBuilder sb = new StringBuilder();
+            sb.append(methodSignature).append("\n").append(location).append("\n[").append(threadLabel).append("]");
+            if (entryPoint) {
+                sb.append("\n<ENTRY>");
+            }
+            return sb.toString();
         }
 
         String getLogLabel() {
-            return methodSignature + " @ " + location + " [" + threadLabel + "]";
+            StringBuilder sb = new StringBuilder();
+            sb.append(methodSignature).append(" @ ").append(location).append(" [").append(threadLabel).append("]");
+            if (entryPoint) {
+                sb.append(" <ENTRY>");
+            }
+            return sb.toString();
         }
 
         String getKey() {
