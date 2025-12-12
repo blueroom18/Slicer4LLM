@@ -1,0 +1,61 @@
+class Consumer extends java.lang.Object implements java.lang.Runnable
+{
+    Message message;
+    java.lang.String processed;
+
+    void <init>(Message)
+    {
+        Consumer this;
+        Message message;
+
+        this := @this: Consumer;
+
+        message := @parameter0: Message;
+
+        specialinvoke this.<java.lang.Object: void <init>()>();
+
+        this.<Consumer: Message message> = message;
+
+        return;
+    }
+
+    public void run()
+    {
+        Consumer this;
+        Message $stack3;
+        java.lang.StringBuilder $stack1, $stack2, $stack5;
+        java.lang.String $stack4, $stack6;
+
+        this := @this: Consumer;
+
+        $stack1 = new java.lang.StringBuilder;
+
+        specialinvoke $stack1.<java.lang.StringBuilder: void <init>()>();
+
+        $stack2 = virtualinvoke $stack1.<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>("Received: ");
+
+        $stack3 = this.<Consumer: Message message>;
+
+        $stack4 = $stack3.<Message: java.lang.String contents>;
+
+        $stack5 = virtualinvoke $stack2.<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>($stack4);
+
+        $stack6 = virtualinvoke $stack5.<java.lang.StringBuilder: java.lang.String toString()>();
+
+        this.<Consumer: java.lang.String processed> = $stack6;
+
+        return;
+    }
+
+    public java.lang.String getProcessed()
+    {
+        java.lang.String $stack1;
+        Consumer this;
+
+        this := @this: Consumer;
+
+        $stack1 = this.<Consumer: java.lang.String processed>;
+
+        return $stack1;
+    }
+}

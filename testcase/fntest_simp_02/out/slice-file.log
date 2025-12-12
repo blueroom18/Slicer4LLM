@@ -1,74 +1,42 @@
 SLF4J: Class path contains multiple SLF4J bindings.
-SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer_temp/Slicer4J/Slicer4J/target/slicer4j-jar-with-dependencies.jar!/org/slf4j/impl/StaticLoggerBinder.class]
-SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer_temp/Slicer4J/Slicer4J/target/lib/slf4j-simple-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer4Function/Slicer4LLM/Slicer4J/Slicer4J/target/slicer4j-jar-with-dependencies.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer4Function/Slicer4LLM/Slicer4J/Slicer4J/target/lib/slf4j-simple-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
 SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
 SLF4J: Actual binding is of type [org.slf4j.impl.SimpleLoggerFactory]
 [main] INFO Slicer - main (216): Started Slicer4J
 [main] INFO Slicer - main (261): Reading trace
-[main] INFO Parser - expandTrace (102): Abs path for static-log /home/zzh/Research/slicer_temp/testcase/fntest_simp_02/out/static-log.log
+[main] INFO Parser - expandTrace (102): Abs path for static-log /home/zzh/Research/slicer4Function/Slicer4LLM/testcase/fntest_simp_02/out/static-log.log
 [main] INFO Parser - expandTrace (156): Done parsing
 [main] WARN Parser - readFile (66): Writing out trace file is disabled!
 [main] INFO Slicer - main (266): Started graph construction
 [main] INFO DynamicControlFlowGraph - createDCFG (86): Trace size: 10
 [main] INFO DynamicControlFlowGraph - createDCFG (96): Progress: 0/10 (0), time: 0.0
 [main] INFO Slicer - main (270): Finished graph construction
-[main] INFO Slicer - setBackwardSlicePositions (125): backwardSlicePositions: 0-1-8
-[main] INFO SliceJava - slice (47): Next slice: 0, void main(java.lang.String[]), fntest_simp_02, $stack1 = <java.lang.System: java.io.PrintStream out>:THREAD:1:LINENO:12:FILE:fntest_simp_02
+[main] INFO Slicer - setBackwardSlicePositions (125): backwardSlicePositions: 4
+[main] INFO SliceJava - slice (47): Next slice: 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02
 [main] INFO SliceJava - slice (48): Current slice size: 0
-[main] INFO SliceJava - slice (47): Next slice: 1, void main(java.lang.String[]), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f3()>():THREAD:1:LINENO:12:FILE:fntest_simp_02
-[main] INFO SliceJava - slice (48): Current slice size: 1
-[main] INFO SliceJava - slice (47): Next slice: 8, void main(java.lang.String[]), fntest_simp_02, virtualinvoke $stack1.<java.io.PrintStream: void println(int)>($stack2):THREAD:1:LINENO:12:FILE:fntest_simp_02
-[main] INFO SliceJava - slice (48): Current slice size: 12
-[main] INFO SlicePrinter - printSlices (215): Printing dynamic slice:
-[main] INFO SlicePrinter - printSlices (219): Pair 0, void main(java.lang.String[]), fntest_simp_02, $stack1 = <java.lang.System: java.io.PrintStream out>:THREAD:1:LINENO:12:FILE:fntest_simp_02,(java.lang.System.out:0:-1)   from:Pair 8, void main(java.lang.String[]), fntest_simp_02, virtualinvoke $stack1.<java.io.PrintStream: void println(int)>($stack2):THREAD:1:LINENO:12:FILE:fntest_simp_02,(stack1:8:-1)
-[main] INFO SlicePrinter - printSlices (219): Pair 0, void main(java.lang.String[]), fntest_simp_02, $stack1 = <java.lang.System: java.io.PrintStream out>:THREAD:1:LINENO:12:FILE:fntest_simp_02,(java.lang.System.out:0:-1)   from:Pair 0, void main(java.lang.String[]), fntest_simp_02, $stack1 = <java.lang.System: java.io.PrintStream out>:THREAD:1:LINENO:12:FILE:fntest_simp_02,(:0:-1)
-[main] INFO SlicePrinter - printSlices (219): Pair 1, void main(java.lang.String[]), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f3()>():THREAD:1:LINENO:12:FILE:fntest_simp_02,(:1:-1)   from:Pair 2, int f3(), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f1()>():THREAD:1:LINENO:6:FILE:fntest_simp_02,(:2:-1)
-[main] INFO SlicePrinter - printSlices (219): Pair 1, void main(java.lang.String[]), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f3()>():THREAD:1:LINENO:12:FILE:fntest_simp_02,(:1:-1)   from:Pair 6, int f3(), fntest_simp_02, $stack4 = $stack2 + $stack3:THREAD:1:LINENO:8:FILE:fntest_simp_02,(stack2:6:-1)
-[main] INFO SlicePrinter - printSlices (219): Pair 1, void main(java.lang.String[]), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f3()>():THREAD:1:LINENO:12:FILE:fntest_simp_02,(:1:-1)   from:Pair 7, int f3(), fntest_simp_02, return $stack4:THREAD:1:LINENO:8:FILE:fntest_simp_02,(stack4:7:-1)
-[main] INFO SlicePrinter - printSlices (219): Pair 1, void main(java.lang.String[]), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f3()>():THREAD:1:LINENO:12:FILE:fntest_simp_02,(:1:-1)   from:Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)
-[main] INFO SlicePrinter - printSlices (219): Pair 1, void main(java.lang.String[]), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f3()>():THREAD:1:LINENO:12:FILE:fntest_simp_02,(:1:-1)   from:Pair 1, void main(java.lang.String[]), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f3()>():THREAD:1:LINENO:12:FILE:fntest_simp_02,(:1:-1)
-[main] INFO SlicePrinter - printSlices (219): Pair 2, int f3(), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f1()>():THREAD:1:LINENO:6:FILE:fntest_simp_02,(:2:-1)   from:Pair 3, int f1(), fntest_simp_02, return 1:THREAD:1:LINENO:2:FILE:fntest_simp_02,(1:3:-1)
-[main] INFO SlicePrinter - printSlices (219): Pair 3, int f1(), fntest_simp_02, return 1:THREAD:1:LINENO:2:FILE:fntest_simp_02,(1:3:-1)   from:Pair 6, int f3(), fntest_simp_02, $stack4 = $stack2 + $stack3:THREAD:1:LINENO:8:FILE:fntest_simp_02,(stack2:6:-1)
-[main] INFO SlicePrinter - printSlices (219): Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)   from:Pair 5, int f2(), fntest_simp_02, return 2:THREAD:1:LINENO:3:FILE:fntest_simp_02,(2:5:-1)
-[main] INFO SlicePrinter - printSlices (219): Pair 5, int f2(), fntest_simp_02, return 2:THREAD:1:LINENO:3:FILE:fntest_simp_02,(2:5:-1)   from:Pair 6, int f3(), fntest_simp_02, $stack4 = $stack2 + $stack3:THREAD:1:LINENO:8:FILE:fntest_simp_02,(stack3:6:-1)
-[main] INFO SlicePrinter - printSlices (219): Pair 6, int f3(), fntest_simp_02, $stack4 = $stack2 + $stack3:THREAD:1:LINENO:8:FILE:fntest_simp_02,(stack2:6:-1)   from:Pair 7, int f3(), fntest_simp_02, return $stack4:THREAD:1:LINENO:8:FILE:fntest_simp_02,(stack4:7:-1)
-[main] INFO SlicePrinter - printSlices (219): Pair 7, int f3(), fntest_simp_02, return $stack4:THREAD:1:LINENO:8:FILE:fntest_simp_02,(stack4:7:-1)   from:Pair 1, void main(java.lang.String[]), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f3()>():THREAD:1:LINENO:12:FILE:fntest_simp_02,(:7:-1)
-[main] INFO SlicePrinter - printSlices (219): Pair 7, int f3(), fntest_simp_02, return $stack4:THREAD:1:LINENO:8:FILE:fntest_simp_02,(stack4:7:-1)   from:Pair 8, void main(java.lang.String[]), fntest_simp_02, virtualinvoke $stack1.<java.io.PrintStream: void println(int)>($stack2):THREAD:1:LINENO:12:FILE:fntest_simp_02,(stack2:8:-1)
-[main] INFO SlicePrinter - printSlices (219): Pair 8, void main(java.lang.String[]), fntest_simp_02, virtualinvoke $stack1.<java.io.PrintStream: void println(int)>($stack2):THREAD:1:LINENO:12:FILE:fntest_simp_02,(stack1:8:-1)   from:Pair 8, void main(java.lang.String[]), fntest_simp_02, virtualinvoke $stack1.<java.io.PrintStream: void println(int)>($stack2):THREAD:1:LINENO:12:FILE:fntest_simp_02,(:8:-1)
-[main] INFO SlicePrinter - printSlices (221): Printing static slice:
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: void main(java.lang.String[])>:12--1:$stack1 = <java.lang.System: java.io.PrintStream out>   from:Pair 8, void main(java.lang.String[]), fntest_simp_02, virtualinvoke $stack1.<java.io.PrintStream: void println(int)>($stack2):THREAD:1:LINENO:12:FILE:fntest_simp_02,(stack1:8:-1)
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: void main(java.lang.String[])>:12--1:$stack1 = <java.lang.System: java.io.PrintStream out>   from:Pair 0, void main(java.lang.String[]), fntest_simp_02, $stack1 = <java.lang.System: java.io.PrintStream out>:THREAD:1:LINENO:12:FILE:fntest_simp_02,(:0:-1)
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: void main(java.lang.String[])>:12--1:$stack2 = staticinvoke <fntest_simp_02: int f3()>()   from:Pair 2, int f3(), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f1()>():THREAD:1:LINENO:6:FILE:fntest_simp_02,(:2:-1)
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: void main(java.lang.String[])>:12--1:$stack2 = staticinvoke <fntest_simp_02: int f3()>()   from:Pair 6, int f3(), fntest_simp_02, $stack4 = $stack2 + $stack3:THREAD:1:LINENO:8:FILE:fntest_simp_02,(stack2:6:-1)
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: void main(java.lang.String[])>:12--1:$stack2 = staticinvoke <fntest_simp_02: int f3()>()   from:Pair 7, int f3(), fntest_simp_02, return $stack4:THREAD:1:LINENO:8:FILE:fntest_simp_02,(stack4:7:-1)
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: void main(java.lang.String[])>:12--1:$stack2 = staticinvoke <fntest_simp_02: int f3()>()   from:Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: void main(java.lang.String[])>:12--1:$stack2 = staticinvoke <fntest_simp_02: int f3()>()   from:Pair 1, void main(java.lang.String[]), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f3()>():THREAD:1:LINENO:12:FILE:fntest_simp_02,(:1:-1)
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: int f3()>:6--1:$stack2 = staticinvoke <fntest_simp_02: int f1()>()   from:Pair 3, int f1(), fntest_simp_02, return 1:THREAD:1:LINENO:2:FILE:fntest_simp_02,(1:3:-1)
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: int f1()>:2--1:return 1   from:Pair 6, int f3(), fntest_simp_02, $stack4 = $stack2 + $stack3:THREAD:1:LINENO:8:FILE:fntest_simp_02,(stack2:6:-1)
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: int f3()>:7--1:$stack3 = staticinvoke <fntest_simp_02: int f2()>()   from:Pair 5, int f2(), fntest_simp_02, return 2:THREAD:1:LINENO:3:FILE:fntest_simp_02,(2:5:-1)
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: int f2()>:3--1:return 2   from:Pair 6, int f3(), fntest_simp_02, $stack4 = $stack2 + $stack3:THREAD:1:LINENO:8:FILE:fntest_simp_02,(stack3:6:-1)
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: int f3()>:8--1:$stack4 = $stack2 + $stack3   from:Pair 7, int f3(), fntest_simp_02, return $stack4:THREAD:1:LINENO:8:FILE:fntest_simp_02,(stack4:7:-1)
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: int f3()>:8--1:return $stack4   from:Pair 1, void main(java.lang.String[]), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f3()>():THREAD:1:LINENO:12:FILE:fntest_simp_02,(:7:-1)
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: int f3()>:8--1:return $stack4   from:Pair 8, void main(java.lang.String[]), fntest_simp_02, virtualinvoke $stack1.<java.io.PrintStream: void println(int)>($stack2):THREAD:1:LINENO:12:FILE:fntest_simp_02,(stack2:8:-1)
-[main] INFO SlicePrinter - printSlices (226): <fntest_simp_02: void main(java.lang.String[])>:12--1:virtualinvoke $stack1.<java.io.PrintStream: void println(int)>($stack2)   from:Pair 8, void main(java.lang.String[]), fntest_simp_02, virtualinvoke $stack1.<java.io.PrintStream: void println(int)>($stack2):THREAD:1:LINENO:12:FILE:fntest_simp_02,(:8:-1)
-[main] INFO SlicePrinter - printSliceGraph (232): Graph:
-[main] INFO SlicePrinter - printSliceGraph (236): 8 --> 0
-[main] INFO SlicePrinter - printSliceGraph (236): 8 --> 7
-[main] INFO SlicePrinter - printSliceGraph (236): 1 --> 7
-[main] INFO SlicePrinter - printSliceGraph (236): 2 --> 1
-[main] INFO SlicePrinter - printSliceGraph (236): 6 --> 1
-[main] INFO SlicePrinter - printSliceGraph (236): 6 --> 3
-[main] INFO SlicePrinter - printSliceGraph (236): 6 --> 5
-[main] INFO SlicePrinter - printSliceGraph (236): 7 --> 1
-[main] INFO SlicePrinter - printSliceGraph (236): 7 --> 6
-[main] INFO SlicePrinter - printSliceGraph (236): 4 --> 1
-[main] INFO SlicePrinter - printSliceGraph (236): 3 --> 2
-[main] INFO SlicePrinter - printSliceGraph (236): 5 --> 4
-[main] INFO SlicePrinter - printSliceGraph (239): Graph End
-[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - input  file:///tmp/GraphvizJava/DotEngine7975851100823683183/dotfile.dot
-[main] INFO guru.nidi.graphviz.service.CommandLineExecutor - executing command [/bin/sh, -c, dot -Kdot -Tpdf  /tmp/GraphvizJava/DotEngine7975851100823683183/dotfile.dot -ooutfile.pdf]
-[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - output file:///tmp/GraphvizJava/DotEngine7975851100823683183/outfile.pdf
-[main] INFO SlicePrinter - printSliceWithDependencies (170): toPrintMap is {0=[(fntest_simp_02:12)  $stack1 = <java.lang.System: java.io.PrintStream out> <---- fntest_simp_02:12], 2147483646=[(fntest_simp_02:12)  $stack1 = <java.lang.System: java.io.PrintStream out> <---- fntest_simp_02:12, (fntest_simp_02:12)  $stack2 = staticinvoke <fntest_simp_02: int f3()>() <---- fntest_simp_02:12, (fntest_simp_02:12)  virtualinvoke $stack1.<java.io.PrintStream: void println(int)>($stack2) <---- fntest_simp_02:12], 1=[(fntest_simp_02:12)  $stack2 = staticinvoke <fntest_simp_02: int f3()>() <---- fntest_simp_02:6, (fntest_simp_02:12)  $stack2 = staticinvoke <fntest_simp_02: int f3()>() <---- fntest_simp_02:8, (fntest_simp_02:12)  $stack2 = staticinvoke <fntest_simp_02: int f3()>() <---- fntest_simp_02:8, (fntest_simp_02:12)  $stack2 = staticinvoke <fntest_simp_02: int f3()>() <---- fntest_simp_02:7], 2=[(fntest_simp_02:6)  $stack2 = staticinvoke <fntest_simp_02: int f1()>() <---- fntest_simp_02:2], 3=[(fntest_simp_02:2)  return 1 <---- fntest_simp_02:8], 4=[(fntest_simp_02:7)  $stack3 = staticinvoke <fntest_simp_02: int f2()>() <---- fntest_simp_02:3], 5=[(fntest_simp_02:3)  return 2 <---- fntest_simp_02:8], 6=[(fntest_simp_02:8)  $stack4 = $stack2 + $stack3 <---- fntest_simp_02:8], 7=[(fntest_simp_02:8)  return $stack4 <---- fntest_simp_02:12, (fntest_simp_02:8)  return $stack4 <---- fntest_simp_02:12]}
-[main] INFO SlicePrinter - printToCSV (266): Number of lines: 9
-[main] INFO Slicer - main (378): Slice size: 15
-[main] INFO Slicer - terminate (491): Time: 0.562443378
+[main] INFO SlicePrinter - printSlices (325): Printing dynamic slice:
+[main] INFO SlicePrinter - printSlices (329): Pair 1, void main(java.lang.String[]), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f3()>():THREAD:1:LINENO:12:FILE:fntest_simp_02,(:1:-1)   from:Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)
+[main] INFO SlicePrinter - printSlices (329): Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)   from:Pair 5, int f2(), fntest_simp_02, return 2:THREAD:1:LINENO:3:FILE:fntest_simp_02,(:5:-1)
+[main] INFO SlicePrinter - printSlices (329): Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)   from:Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)
+[main] INFO SlicePrinter - printSlices (329): Pair 5, int f2(), fntest_simp_02, return 2:THREAD:1:LINENO:3:FILE:fntest_simp_02,(:5:-1)   from:Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:5:-1)
+[main] INFO SlicePrinter - printSlices (331): Printing static slice:
+[main] INFO SlicePrinter - printSlices (336): <fntest_simp_02: void main(java.lang.String[])>:12--1:$stack2 = staticinvoke <fntest_simp_02: int f3()>()   from:Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)
+[main] INFO SlicePrinter - printSlices (336): <fntest_simp_02: int f3()>:7--1:$stack3 = staticinvoke <fntest_simp_02: int f2()>()   from:Pair 5, int f2(), fntest_simp_02, return 2:THREAD:1:LINENO:3:FILE:fntest_simp_02,(:5:-1)
+[main] INFO SlicePrinter - printSlices (336): <fntest_simp_02: int f3()>:7--1:$stack3 = staticinvoke <fntest_simp_02: int f2()>()   from:Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:4:-1)
+[main] INFO SlicePrinter - printSlices (336): <fntest_simp_02: int f2()>:3--1:return 2   from:Pair 4, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>():THREAD:1:LINENO:7:FILE:fntest_simp_02,(:5:-1)
+[main] INFO SlicePrinter - printSliceGraph (342): Graph:
+[main] INFO SlicePrinter - printSliceGraph (346): 4 --> 1
+[main] INFO SlicePrinter - printSliceGraph (346): 4 --> 5
+[main] INFO SlicePrinter - printSliceGraph (346): 5 --> 4
+[main] INFO SlicePrinter - printSliceGraph (349): Graph End
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - input  file:///tmp/GraphvizJava/DotEngine5186750959994790537/dotfile.dot
+[main] INFO guru.nidi.graphviz.service.CommandLineExecutor - executing command [/bin/sh, -c, dot -Kdot -Tpdf  /tmp/GraphvizJava/DotEngine5186750959994790537/dotfile.dot -ooutfile.pdf]
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - output file:///tmp/GraphvizJava/DotEngine5186750959994790537/outfile.pdf
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - input  file:///tmp/GraphvizJava/DotEngine2187687504889802159/dotfile.dot
+[main] INFO guru.nidi.graphviz.service.CommandLineExecutor - executing command [/bin/sh, -c, dot -Kdot -Tpdf  /tmp/GraphvizJava/DotEngine2187687504889802159/dotfile.dot -ooutfile.pdf]
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - output file:///tmp/GraphvizJava/DotEngine2187687504889802159/outfile.pdf
+[main] INFO SlicePrinter - printSliceWithDependencies (280): toPrintMap is {1=[(fntest_simp_02:12)  $stack2 = staticinvoke <fntest_simp_02: int f3()>() <---- fntest_simp_02:7], 2147483646=[(fntest_simp_02:7)  $stack3 = staticinvoke <fntest_simp_02: int f2()>() <---- fntest_simp_02:7], 4=[(fntest_simp_02:7)  $stack3 = staticinvoke <fntest_simp_02: int f2()>() <---- fntest_simp_02:3], 5=[(fntest_simp_02:3)  return 2 <---- fntest_simp_02:7]}
+[main] INFO SlicePrinter - printToCSV (376): Number of lines: 3
+[main] INFO Slicer - main (379): Slice size: 4
+[main] INFO Slicer - terminate (492): Time: 0.547417483

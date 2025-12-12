@@ -1,0 +1,4 @@
+Function Call Graph:
+---------------------
+<fntest_simp_02: void main(java.lang.String[])> @ fntest_simp_02:12 [T1] --> <fntest_simp_02: int f3()> @ fntest_simp_02:6 [T1] | call-sites: fntest_simp_02:12
+<fntest_simp_02: int f3()> @ fntest_simp_02:6 [T1] --> <fntest_simp_02: int f1()> @ fntest_simp_02:2 [T1] | call-sites: fntest_simp_02:6

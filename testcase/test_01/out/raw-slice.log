@@ -1,0 +1,2 @@
+test_01:6    1    0:staticinvoke <test_01: int f()>()
+test_01:3    1    1:return 42

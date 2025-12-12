@@ -1,0 +1,41 @@
+0, void main(java.lang.String[]), Bench, $stack7 = new Message:THREAD:1:LINENO:4:FILE:Bench:PRED:[]:SUCC:[1 (FLOW_EDGE)]:TID:1
+1, void main(java.lang.String[]), Bench, specialinvoke $stack7.<Message: void <init>()>():THREAD:1:LINENO:4:FILE:Bench:PRED:[0 (FLOW_EDGE)]:SUCC:[2 (CALL_EDGE), 4 (FLOW_EDGE)]:TID:1
+2, void <init>(), Message, specialinvoke this.<java.lang.Object: void <init>()>():THREAD:1:LINENO:47:FILE:Message:PRED:[1 (CALL_EDGE)]:SUCC:[3 (FLOW_EDGE)]:TID:1
+3, void <init>(), Message, return:THREAD:1:LINENO:47:FILE:Message:PRED:[2 (FLOW_EDGE)]:SUCC:[]:TID:1
+4, void main(java.lang.String[]), Bench, $stack8 = new Producer:THREAD:1:LINENO:5:FILE:Bench:PRED:[1 (FLOW_EDGE)]:SUCC:[5 (FLOW_EDGE)]:TID:1
+5, void main(java.lang.String[]), Bench, specialinvoke $stack8.<Producer: void <init>(Message)>($stack7):THREAD:1:LINENO:5:FILE:Bench:PRED:[4 (FLOW_EDGE)]:SUCC:[6 (CALL_EDGE), 9 (FLOW_EDGE)]:TID:1
+6, void <init>(Message), Producer, specialinvoke this.<java.lang.Object: void <init>()>():THREAD:1:LINENO:23:FILE:Producer:PRED:[5 (CALL_EDGE)]:SUCC:[7 (FLOW_EDGE)]:TID:1
+7, void <init>(Message), Producer, this.<Producer: Message message> = message:FIELD:1265094477:THREAD:1:LINENO:24:FILE:Producer:PRED:[6 (FLOW_EDGE)]:SUCC:[8 (FLOW_EDGE)]:TID:1
+8, void <init>(Message), Producer, return:THREAD:1:LINENO:25:FILE:Producer:PRED:[7 (FLOW_EDGE)]:SUCC:[]:TID:1
+9, void main(java.lang.String[]), Bench, $stack9 = new Consumer:THREAD:1:LINENO:6:FILE:Bench:PRED:[5 (FLOW_EDGE)]:SUCC:[10 (FLOW_EDGE)]:TID:1
+10, void main(java.lang.String[]), Bench, specialinvoke $stack9.<Consumer: void <init>(Message)>($stack7):THREAD:1:LINENO:6:FILE:Bench:PRED:[9 (FLOW_EDGE)]:SUCC:[11 (CALL_EDGE), 14 (FLOW_EDGE)]:TID:1
+11, void <init>(Message), Consumer, specialinvoke this.<java.lang.Object: void <init>()>():THREAD:1:LINENO:35:FILE:Consumer:PRED:[10 (CALL_EDGE)]:SUCC:[12 (FLOW_EDGE)]:TID:1
+12, void <init>(Message), Consumer, this.<Consumer: Message message> = message:FIELD:692404036:THREAD:1:LINENO:36:FILE:Consumer:PRED:[11 (FLOW_EDGE)]:SUCC:[13 (FLOW_EDGE)]:TID:1
+13, void <init>(Message), Consumer, return:THREAD:1:LINENO:37:FILE:Consumer:PRED:[12 (FLOW_EDGE)]:SUCC:[]:TID:1
+14, void main(java.lang.String[]), Bench, $stack10 = new java.lang.Thread:THREAD:1:LINENO:7:FILE:Bench:PRED:[10 (FLOW_EDGE)]:SUCC:[15 (FLOW_EDGE)]:TID:1
+15, void main(java.lang.String[]), Bench, specialinvoke $stack10.<java.lang.Thread: void <init>(java.lang.Runnable)>($stack8):THREAD:1:LINENO:7:FILE:Bench:PRED:[14 (FLOW_EDGE)]:SUCC:[16 (FLOW_EDGE)]:TID:1
+16, void main(java.lang.String[]), Bench, $stack11 = new java.lang.Thread:THREAD:1:LINENO:8:FILE:Bench:PRED:[15 (FLOW_EDGE)]:SUCC:[17 (FLOW_EDGE)]:TID:1
+17, void main(java.lang.String[]), Bench, specialinvoke $stack11.<java.lang.Thread: void <init>(java.lang.Runnable)>($stack9):THREAD:1:LINENO:8:FILE:Bench:PRED:[16 (FLOW_EDGE)]:SUCC:[18 (FLOW_EDGE)]:TID:1
+18, void main(java.lang.String[]), Bench, virtualinvoke $stack10.<java.lang.Thread: void run()>():THREAD:1:LINENO:10:FILE:Bench:PRED:[17 (FLOW_EDGE)]:SUCC:[19 (FLOW_EDGE)]:TID:1
+19, void main(java.lang.String[]), Bench, virtualinvoke $stack10.<java.lang.Thread: void join()>():THREAD:1:LINENO:11:FILE:Bench:PRED:[18 (FLOW_EDGE)]:SUCC:[20 (FLOW_EDGE)]:TID:1
+20, void main(java.lang.String[]), Bench, virtualinvoke $stack11.<java.lang.Thread: void run()>():THREAD:1:LINENO:12:FILE:Bench:PRED:[19 (FLOW_EDGE)]:SUCC:[21 (FLOW_EDGE), 22 (CALL_EDGE), 25 (CALL_EDGE)]:TID:1
+21, void main(java.lang.String[]), Bench, virtualinvoke $stack11.<java.lang.Thread: void join()>():THREAD:1:LINENO:13:FILE:Bench:PRED:[20 (FLOW_EDGE)]:SUCC:[34 (FLOW_EDGE)]:TID:1
+22, void run(), Producer, $stack1 = this.<Producer: Message message>:FIELD:1265094477:THREAD:1:LINENO:28:FILE:Producer:PRED:[20 (CALL_EDGE)]:SUCC:[23 (FLOW_EDGE)]:TID:1
+23, void run(), Producer, $stack1.<Message: java.lang.String contents> = "Hi there!":FIELD:1554874502:THREAD:1:LINENO:28:FILE:Producer:PRED:[22 (FLOW_EDGE)]:SUCC:[24 (FLOW_EDGE)]:TID:1
+24, void run(), Producer, return:THREAD:1:LINENO:29:FILE:Producer:PRED:[23 (FLOW_EDGE)]:SUCC:[]:TID:1
+25, void run(), Consumer, $stack1 = new java.lang.StringBuilder:THREAD:1:LINENO:40:FILE:Consumer:PRED:[20 (CALL_EDGE)]:SUCC:[26 (FLOW_EDGE)]:TID:1
+26, void run(), Consumer, specialinvoke $stack1.<java.lang.StringBuilder: void <init>()>():THREAD:1:LINENO:40:FILE:Consumer:PRED:[25 (FLOW_EDGE)]:SUCC:[27 (FLOW_EDGE)]:TID:1
+27, void run(), Consumer, $stack2 = virtualinvoke $stack1.<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>("Received: "):THREAD:1:LINENO:40:FILE:Consumer:PRED:[26 (FLOW_EDGE)]:SUCC:[28 (FLOW_EDGE)]:TID:1
+28, void run(), Consumer, $stack3 = this.<Consumer: Message message>:FIELD:692404036:THREAD:1:LINENO:40:FILE:Consumer:PRED:[27 (FLOW_EDGE)]:SUCC:[29 (FLOW_EDGE)]:TID:1
+29, void run(), Consumer, $stack4 = $stack3.<Message: java.lang.String contents>:FIELD:1554874502:THREAD:1:LINENO:40:FILE:Consumer:PRED:[28 (FLOW_EDGE)]:SUCC:[30 (FLOW_EDGE)]:TID:1
+30, void run(), Consumer, $stack5 = virtualinvoke $stack2.<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>($stack4):THREAD:1:LINENO:40:FILE:Consumer:PRED:[29 (FLOW_EDGE)]:SUCC:[31 (FLOW_EDGE)]:TID:1
+31, void run(), Consumer, $stack6 = virtualinvoke $stack5.<java.lang.StringBuilder: java.lang.String toString()>():THREAD:1:LINENO:40:FILE:Consumer:PRED:[30 (FLOW_EDGE)]:SUCC:[32 (FLOW_EDGE)]:TID:1
+32, void run(), Consumer, this.<Consumer: java.lang.String processed> = $stack6:FIELD:692404036:THREAD:1:LINENO:40:FILE:Consumer:PRED:[31 (FLOW_EDGE)]:SUCC:[33 (FLOW_EDGE)]:TID:1
+33, void run(), Consumer, return:THREAD:1:LINENO:41:FILE:Consumer:PRED:[32 (FLOW_EDGE)]:SUCC:[]:TID:1
+34, void main(java.lang.String[]), Bench, $stack12 = <java.lang.System: java.io.PrintStream out>:THREAD:1:LINENO:14:FILE:Bench:PRED:[21 (FLOW_EDGE)]:SUCC:[35 (FLOW_EDGE)]:TID:1
+35, void main(java.lang.String[]), Bench, $stack13 = virtualinvoke $stack9.<Consumer: java.lang.String getProcessed()>():THREAD:1:LINENO:14:FILE:Bench:PRED:[34 (FLOW_EDGE)]:SUCC:[36 (CALL_EDGE), 38 (FLOW_EDGE)]:TID:1
+36, java.lang.String getProcessed(), Consumer, $stack1 = this.<Consumer: java.lang.String processed>:FIELD:692404036:THREAD:1:LINENO:43:FILE:Consumer:PRED:[35 (CALL_EDGE)]:SUCC:[37 (FLOW_EDGE)]:TID:1
+37, java.lang.String getProcessed(), Consumer, return $stack1:THREAD:1:LINENO:43:FILE:Consumer:PRED:[36 (FLOW_EDGE)]:SUCC:[]:TID:1
+38, void main(java.lang.String[]), Bench, virtualinvoke $stack12.<java.io.PrintStream: void println(java.lang.String)>($stack13):THREAD:1:LINENO:14:FILE:Bench:PRED:[35 (FLOW_EDGE)]:SUCC:[39 (FLOW_EDGE)]:TID:1
+39, void main(java.lang.String[]), Bench, goto [?= return]:THREAD:1:LINENO:17:FILE:Bench:PRED:[38 (FLOW_EDGE)]:SUCC:[40 (FLOW_EDGE)]:TID:1
+40, void main(java.lang.String[]), Bench, return:THREAD:1:LINENO:18:FILE:Bench:PRED:[39 (FLOW_EDGE)]:SUCC:[]:TID:1

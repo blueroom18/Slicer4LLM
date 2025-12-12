@@ -1,0 +1,15 @@
+class Message extends java.lang.Object
+{
+    public java.lang.String contents;
+
+    void <init>()
+    {
+        Message this;
+
+        this := @this: Message;
+
+        specialinvoke this.<java.lang.Object: void <init>()>();
+
+        return;
+    }
+}

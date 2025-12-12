@@ -1,0 +1,10 @@
+ID, Method, Class, Line, Source, Var
+-1, void main(java.lang.String[]), fntest_simp_02, $stack1 = <java.lang.System: java.io.PrintStream out>, 12, -1, (stack1:8:-1)
+-1, void main(java.lang.String[]), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f3()>(), 12, -1, (:2:-1)
+-1, int f3(), fntest_simp_02, $stack2 = staticinvoke <fntest_simp_02: int f1()>(), 6, -1, (1:3:-1)
+-1, int f1(), fntest_simp_02, return 1, 2, -1, (stack2:6:-1)
+-1, int f3(), fntest_simp_02, $stack3 = staticinvoke <fntest_simp_02: int f2()>(), 7, -1, (2:5:-1)
+-1, int f2(), fntest_simp_02, return 2, 3, -1, (stack3:6:-1)
+-1, int f3(), fntest_simp_02, $stack4 = $stack2 + $stack3, 8, -1, (stack4:7:-1)
+-1, int f3(), fntest_simp_02, return $stack4, 8, -1, (:7:-1)
+-1, void main(java.lang.String[]), fntest_simp_02, virtualinvoke $stack1.<java.io.PrintStream: void println(int)>($stack2), 12, -1, (:8:-1)

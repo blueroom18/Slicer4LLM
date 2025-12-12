@@ -1,0 +1,5 @@
+Slice:
+---------------------
+(test_01:6)  staticinvoke <test_01: int f()>() <---- test_01:3
+(test_01:3)  return 42 <---- test_01:6
+(test_01:6)  staticinvoke <test_01: int f()>() <---- test_01:6

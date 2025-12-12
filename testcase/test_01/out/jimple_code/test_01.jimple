@@ -1,0 +1,30 @@
+public class test_01 extends java.lang.Object
+{
+
+    public void <init>()
+    {
+        test_01 l0;
+
+        l0 := @this: test_01;
+
+        specialinvoke l0.<java.lang.Object: void <init>()>();
+
+        return;
+    }
+
+    public static int f()
+    {
+        return 42;
+    }
+
+    public static void main(java.lang.String[])
+    {
+        java.lang.String[] l0;
+
+        l0 := @parameter0: java.lang.String[];
+
+        staticinvoke <test_01: int f()>();
+
+        return;
+    }
+}

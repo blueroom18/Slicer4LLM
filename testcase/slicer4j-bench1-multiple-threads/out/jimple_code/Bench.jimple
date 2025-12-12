@@ -1,0 +1,78 @@
+public class Bench extends java.lang.Object
+{
+
+    public void <init>()
+    {
+        Bench this;
+
+        this := @this: Bench;
+
+        specialinvoke this.<java.lang.Object: void <init>()>();
+
+        return;
+    }
+
+    public static void main(java.lang.String[])
+    {
+        java.io.PrintStream $stack12, $stack15;
+        Message $stack7;
+        java.lang.String[] args;
+        java.lang.Exception $stack14;
+        Producer $stack8;
+        Consumer $stack9;
+        java.lang.Thread $stack10, $stack11;
+        java.lang.String $stack13;
+
+        args := @parameter0: java.lang.String[];
+
+        $stack7 = new Message;
+
+        specialinvoke $stack7.<Message: void <init>()>();
+
+        $stack8 = new Producer;
+
+        specialinvoke $stack8.<Producer: void <init>(Message)>($stack7);
+
+        $stack9 = new Consumer;
+
+        specialinvoke $stack9.<Consumer: void <init>(Message)>($stack7);
+
+        $stack10 = new java.lang.Thread;
+
+        specialinvoke $stack10.<java.lang.Thread: void <init>(java.lang.Runnable)>($stack8);
+
+        $stack11 = new java.lang.Thread;
+
+        specialinvoke $stack11.<java.lang.Thread: void <init>(java.lang.Runnable)>($stack9);
+
+     label1:
+        virtualinvoke $stack10.<java.lang.Thread: void run()>();
+
+        virtualinvoke $stack10.<java.lang.Thread: void join()>();
+
+        virtualinvoke $stack11.<java.lang.Thread: void run()>();
+
+        virtualinvoke $stack11.<java.lang.Thread: void join()>();
+
+        $stack12 = <java.lang.System: java.io.PrintStream out>;
+
+        $stack13 = virtualinvoke $stack9.<Consumer: java.lang.String getProcessed()>();
+
+        virtualinvoke $stack12.<java.io.PrintStream: void println(java.lang.String)>($stack13);
+
+     label2:
+        goto label4;
+
+     label3:
+        $stack14 := @caughtexception;
+
+        $stack15 = <java.lang.System: java.io.PrintStream out>;
+
+        virtualinvoke $stack15.<java.io.PrintStream: void println(java.lang.String)>("Exception thrown");
+
+     label4:
+        return;
+
+        catch java.lang.Exception from label1 to label2 with label3;
+    }
+}

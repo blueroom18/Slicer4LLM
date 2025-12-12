@@ -1,0 +1,1 @@
+{"<test_01: void <init>()>":{"1":["specialinvoke l0.<java.lang.Object: void <init>()>()",1],"2":["return",1]},"<test_01: void main(java.lang.String[])>":{"4":["staticinvoke <test_01: int f()>()",6],"5":["return",7]},"<test_01: int f()>":{"3":["return 42",3]}}

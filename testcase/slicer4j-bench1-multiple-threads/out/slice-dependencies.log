@@ -1,0 +1,31 @@
+Slice:
+---------------------
+(Bench:4)  $stack7 = new Message <---- Message:47
+(Bench:4)  $stack7 = new Message <---- Consumer:36
+(Bench:4)  specialinvoke $stack7.<Message: void <init>()>() <---- Message:47
+(Message:47)  specialinvoke this.<java.lang.Object: void <init>()>() <---- Consumer:36
+(Bench:6)  $stack9 = new Consumer <---- Bench:14
+(Bench:6)  $stack9 = new Consumer <---- Consumer:35
+(Bench:6)  specialinvoke $stack9.<Consumer: void <init>(Message)>($stack7) <---- Consumer:35
+(Bench:6)  specialinvoke $stack9.<Consumer: void <init>(Message)>($stack7) <---- Consumer:37
+(Bench:6)  specialinvoke $stack9.<Consumer: void <init>(Message)>($stack7) <---- Consumer:36
+(Consumer:35)  specialinvoke this.<java.lang.Object: void <init>()>() <---- Bench:14
+(Consumer:36)  this.<Consumer: Message message> = message <---- Bench:14
+(Bench:8)  $stack11 = new java.lang.Thread <---- Bench:8
+(Bench:8)  specialinvoke $stack11.<java.lang.Thread: void <init>(java.lang.Runnable)>($stack9) <---- Bench:14
+(Bench:12)  virtualinvoke $stack11.<java.lang.Thread: void run()>() <---- Consumer:40
+(Bench:12)  virtualinvoke $stack11.<java.lang.Thread: void run()>() <---- Producer:28
+(Producer:28)  $stack1.<Message: java.lang.String contents> = "Hi there!" <---- Consumer:40
+(Consumer:40)  $stack1 = new java.lang.StringBuilder <---- Consumer:40
+(Consumer:40)  specialinvoke $stack1.<java.lang.StringBuilder: void <init>()>() <---- Consumer:40
+(Consumer:40)  $stack2 = virtualinvoke $stack1.<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>("Received: ") <---- Consumer:40
+(Consumer:40)  $stack4 = $stack3.<Message: java.lang.String contents> <---- Consumer:40
+(Consumer:40)  $stack5 = virtualinvoke $stack2.<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>($stack4) <---- Consumer:40
+(Consumer:40)  $stack6 = virtualinvoke $stack5.<java.lang.StringBuilder: java.lang.String toString()>() <---- Consumer:40
+(Consumer:40)  this.<Consumer: java.lang.String processed> = $stack6 <---- Consumer:43
+(Bench:14)  $stack12 = <java.lang.System: java.io.PrintStream out> <---- Bench:14
+(Bench:14)  $stack13 = virtualinvoke $stack9.<Consumer: java.lang.String getProcessed()>() <---- Consumer:43
+(Consumer:43)  $stack1 = this.<Consumer: java.lang.String processed> <---- Consumer:43
+(Consumer:43)  return $stack1 <---- Bench:14
+(Bench:14)  $stack13 = virtualinvoke $stack9.<Consumer: java.lang.String getProcessed()>() <---- Bench:14
+(Bench:14)  virtualinvoke $stack12.<java.io.PrintStream: void println(java.lang.String)>($stack13) <---- Bench:14

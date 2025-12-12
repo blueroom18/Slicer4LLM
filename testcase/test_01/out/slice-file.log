@@ -1,0 +1,36 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer4Function/Slicer4LLM/Slicer4J/Slicer4J/target/slicer4j-jar-with-dependencies.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/zzh/Research/slicer4Function/Slicer4LLM/Slicer4J/Slicer4J/target/lib/slf4j-simple-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.SimpleLoggerFactory]
+[main] INFO Slicer - main (216): Started Slicer4J
+[main] INFO Slicer - main (261): Reading trace
+[main] INFO Parser - expandTrace (102): Abs path for static-log /home/zzh/Research/slicer4Function/Slicer4LLM/testcase/test_01/out/static-log.log
+[main] INFO Parser - expandTrace (156): Done parsing
+[main] WARN Parser - readFile (66): Writing out trace file is disabled!
+[main] INFO Slicer - main (266): Started graph construction
+[main] INFO DynamicControlFlowGraph - createDCFG (86): Trace size: 3
+[main] INFO DynamicControlFlowGraph - createDCFG (96): Progress: 0/3 (0), time: 0.0
+[main] INFO Slicer - main (270): Finished graph construction
+[main] INFO Slicer - setBackwardSlicePositions (125): backwardSlicePositions: 0
+[main] INFO SliceJava - slice (47): Next slice: 0, void main(java.lang.String[]), test_01, staticinvoke <test_01: int f()>():THREAD:1:LINENO:6:FILE:test_01
+[main] INFO SliceJava - slice (48): Current slice size: 0
+[main] INFO SlicePrinter - printSlices (215): Printing dynamic slice:
+[main] INFO SlicePrinter - printSlices (219): Pair 0, void main(java.lang.String[]), test_01, staticinvoke <test_01: int f()>():THREAD:1:LINENO:6:FILE:test_01,(:0:-1)   from:Pair 0, void main(java.lang.String[]), test_01, staticinvoke <test_01: int f()>():THREAD:1:LINENO:6:FILE:test_01,(:0:-1)
+[main] INFO SlicePrinter - printSlices (219): Pair 0, void main(java.lang.String[]), test_01, staticinvoke <test_01: int f()>():THREAD:1:LINENO:6:FILE:test_01,(:0:-1)   from:Pair 1, int f(), test_01, return 42:THREAD:1:LINENO:3:FILE:test_01,(:1:-1)
+[main] INFO SlicePrinter - printSlices (219): Pair 1, int f(), test_01, return 42:THREAD:1:LINENO:3:FILE:test_01,(:1:-1)   from:Pair 0, void main(java.lang.String[]), test_01, staticinvoke <test_01: int f()>():THREAD:1:LINENO:6:FILE:test_01,(:1:-1)
+[main] INFO SlicePrinter - printSlices (221): Printing static slice:
+[main] INFO SlicePrinter - printSlices (226): <test_01: void main(java.lang.String[])>:6--1:staticinvoke <test_01: int f()>()   from:Pair 0, void main(java.lang.String[]), test_01, staticinvoke <test_01: int f()>():THREAD:1:LINENO:6:FILE:test_01,(:0:-1)
+[main] INFO SlicePrinter - printSlices (226): <test_01: void main(java.lang.String[])>:6--1:staticinvoke <test_01: int f()>()   from:Pair 1, int f(), test_01, return 42:THREAD:1:LINENO:3:FILE:test_01,(:1:-1)
+[main] INFO SlicePrinter - printSlices (226): <test_01: int f()>:3--1:return 42   from:Pair 0, void main(java.lang.String[]), test_01, staticinvoke <test_01: int f()>():THREAD:1:LINENO:6:FILE:test_01,(:1:-1)
+[main] INFO SlicePrinter - printSliceGraph (232): Graph:
+[main] INFO SlicePrinter - printSliceGraph (236): 0 --> 1
+[main] INFO SlicePrinter - printSliceGraph (236): 1 --> 0
+[main] INFO SlicePrinter - printSliceGraph (239): Graph End
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - input  file:///tmp/GraphvizJava/DotEngine6431351050122371915/dotfile.dot
+[main] INFO guru.nidi.graphviz.service.CommandLineExecutor - executing command [/bin/sh, -c, dot -Kdot -Tpdf  /tmp/GraphvizJava/DotEngine6431351050122371915/dotfile.dot -ooutfile.pdf]
+[main] INFO guru.nidi.graphviz.engine.GraphvizCmdLineEngine - output file:///tmp/GraphvizJava/DotEngine6431351050122371915/outfile.pdf
+[main] INFO SlicePrinter - printSliceWithDependencies (170): toPrintMap is {0=[(test_01:6)  staticinvoke <test_01: int f()>() <---- test_01:3], 2147483646=[(test_01:6)  staticinvoke <test_01: int f()>() <---- test_01:6], 1=[(test_01:3)  return 42 <---- test_01:6]}
+[main] INFO SlicePrinter - printToCSV (266): Number of lines: 2
+[main] INFO Slicer - main (378): Slice size: 3
+[main] INFO Slicer - terminate (491): Time: 0.758475109

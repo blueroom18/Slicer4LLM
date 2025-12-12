@@ -1,0 +1,3 @@
+Function Call Graph:
+---------------------
+<fntest_simp_02: int f3()> @ fntest_simp_02:7 [T1] --> <fntest_simp_02: int f2()> @ fntest_simp_02:3 [T1] | call-sites: fntest_simp_02:7

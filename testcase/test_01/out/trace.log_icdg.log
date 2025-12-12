@@ -1,0 +1,3 @@
+0, void main(java.lang.String[]), test_01, staticinvoke <test_01: int f()>():THREAD:1:LINENO:6:FILE:test_01:PRED:[]:SUCC:[1 (CALL_EDGE), 2 (FLOW_EDGE)]:TID:1
+1, int f(), test_01, return 42:THREAD:1:LINENO:3:FILE:test_01:PRED:[0 (CALL_EDGE)]:SUCC:[]:TID:1
+2, void main(java.lang.String[]), test_01, return:THREAD:1:LINENO:7:FILE:test_01:PRED:[0 (FLOW_EDGE)]:SUCC:[]:TID:1

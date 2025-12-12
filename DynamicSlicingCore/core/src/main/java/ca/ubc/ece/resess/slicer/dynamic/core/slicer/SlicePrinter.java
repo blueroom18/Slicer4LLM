@@ -4,9 +4,11 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -19,6 +21,9 @@ import org.apache.commons.io.FileUtils;
 
 import soot.Unit;
 import ca.ubc.ece.resess.slicer.dynamic.core.accesspath.AccessPath;
+import ca.ubc.ece.resess.slicer.dynamic.core.graph.DynamicControlFlowGraph;
+import ca.ubc.ece.resess.slicer.dynamic.core.graph.Edge;
+import ca.ubc.ece.resess.slicer.dynamic.core.graph.EdgeType;
 import ca.ubc.ece.resess.slicer.dynamic.core.statements.StatementInstance;
 import ca.ubc.ece.resess.slicer.dynamic.core.utils.AnalysisLogger;
 import soot.toolkits.scalar.Pair;
@@ -31,9 +36,7 @@ import guru.nidi.graphviz.attribute.Font;
 import guru.nidi.graphviz.attribute.ForNodeLink;
 import guru.nidi.graphviz.attribute.Label;
 import guru.nidi.graphviz.attribute.LinkAttr;
-import guru.nidi.graphviz.attribute.Rank;
 import guru.nidi.graphviz.attribute.Style;
-import guru.nidi.graphviz.attribute.Rank.RankDir;
 import guru.nidi.graphviz.engine.Format;
 import guru.nidi.graphviz.engine.Graphviz;
 import guru.nidi.graphviz.engine.GraphvizException;
@@ -124,6 +127,113 @@ public class SlicePrinter {
             Graphviz.fromGraph(g).rasterize(Rasterizer.builtIn("pdf")).toFile(new File(outDir + File.separator + "slice-graph.pdf"));
         } catch (IOException | GraphvizException e) {
             AnalysisLogger.warn(true, "Exception when writing slice graph file: {}", e.getMessage());
+        }
+    }
+
+    public static void printFunctionCallGraph(String outDir, DynamicSlice dynamicSlice, DynamicControlFlowGraph icdg) {
+        if (dynamicSlice == null || icdg == null) {
+            AnalysisLogger.warn(true, "Cannot render call graph without slice or ICDG");
+            return;
+        }
+
+        Set<Integer> relevantLines = collectSliceLines(dynamicSlice);
+        if (relevantLines.isEmpty()) {
+            writeEmptyCallGraphLog(outDir, "Slice is empty; no call graph to render.");
+            return;
+        }
+
+        Map<String, CallGraphNode> nodes = new LinkedHashMap<>();
+        Map<String, CallGraphEdge> edges = new LinkedHashMap<>();
+
+        for (Map.Entry<Integer, List<Edge>> entry : icdg.getEdgeSet()) {
+            int sourceLine = entry.getKey();
+            if (!relevantLines.contains(sourceLine)) {
+                continue;
+            }
+            StatementInstance sourceStmt = icdg.mapNoUnits(sourceLine);
+            if (sourceStmt == null) {
+                continue;
+            }
+            for (Edge graphEdge : entry.getValue()) {
+                if (!EdgeType.CALL_EDGE.equals(graphEdge.getEdgeType())) {
+                    continue;
+                }
+                int destLine = graphEdge.getDestination();
+                if (!relevantLines.contains(destLine)) {
+                    continue;
+                }
+                StatementInstance destStmt = icdg.mapNoUnits(destLine);
+                if (destStmt == null) {
+                    continue;
+                }
+
+                CallGraphNode srcNode = nodes.computeIfAbsent(CallGraphNode.createKey(sourceStmt), key -> CallGraphNode.from(sourceStmt));
+                CallGraphNode dstNode = nodes.computeIfAbsent(CallGraphNode.createKey(destStmt), key -> CallGraphNode.from(destStmt));
+                CallGraphEdge callEdge = edges.computeIfAbsent(CallGraphEdge.createKey(srcNode, dstNode), key -> new CallGraphEdge(srcNode, dstNode));
+                callEdge.addCallSite(sourceStmt);
+            }
+        }
+
+        if (edges.isEmpty()) {
+            writeEmptyCallGraphLog(outDir, "Slice does not include CALL edges.");
+            return;
+        }
+
+        writeCallGraphLog(outDir, edges.values());
+        writeCallGraphPdf(outDir, edges.values());
+    }
+
+    private static Set<Integer> collectSliceLines(DynamicSlice dynamicSlice) {
+        Set<Integer> lines = new HashSet<>();
+        for (Pair<Pair<StatementInstance, AccessPath>, Pair<StatementInstance, AccessPath>> entry : dynamicSlice) {
+            lines.add(entry.getO1().getO1().getLineNo());
+            lines.add(entry.getO2().getO1().getLineNo());
+        }
+        return lines;
+    }
+
+    private static void writeEmptyCallGraphLog(String outDir, String reason) {
+        List<String> logLines = new ArrayList<>();
+        logLines.add("Function Call Graph:");
+        logLines.add("---------------------");
+        logLines.add(reason);
+        try {
+            FileUtils.writeLines(new File(outDir + File.separator + "slice-function.log"), Charset.defaultCharset().name(), logLines);
+        } catch (IOException e) {
+            AnalysisLogger.warn(true, "Exception when writing empty call graph log: {}", e.getMessage());
+        }
+    }
+
+    private static void writeCallGraphLog(String outDir, Collection<CallGraphEdge> edges) {
+        List<String> logLines = new ArrayList<>();
+        logLines.add("Function Call Graph:");
+        logLines.add("---------------------");
+        for (CallGraphEdge edge : edges) {
+            logLines.add(edge.toLogString());
+        }
+        try {
+            FileUtils.writeLines(new File(outDir + File.separator + "slice-function.log"), Charset.defaultCharset().name(), logLines);
+        } catch (IOException e) {
+            AnalysisLogger.warn(true, "Exception when writing call graph log: {}", e.getMessage());
+        }
+    }
+
+    private static void writeCallGraphPdf(String outDir, Collection<CallGraphEdge> edges) {
+        MutableGraph g = mutGraph("Function Call Graph").setDirected(true);
+        Map<String, Node> renderedNodes = new HashMap<>();
+        for (CallGraphEdge edge : edges) {
+            Node src = renderedNodes.computeIfAbsent(edge.getSource().getNodeId(), key -> node(edge.getSource().getNodeId()).with(Label.of(edge.getSource().getGraphLabel())));
+            Node dst = renderedNodes.computeIfAbsent(edge.getTarget().getNodeId(), key -> node(edge.getTarget().getNodeId()).with(Label.of(edge.getTarget().getGraphLabel())));
+            if (edge.getEdgeLabel().isEmpty()) {
+                g.add(src.link(to(dst)));
+            } else {
+                g.add(src.link(to(dst).with(Label.of(edge.getEdgeLabel()))));
+            }
+        }
+        try {
+            Graphviz.fromGraph(g).rasterize(Rasterizer.builtIn("pdf")).toFile(new File(outDir + File.separator + "slice-function.pdf"));
+        } catch (IOException | GraphvizException e) {
+            AnalysisLogger.warn(true, "Exception when writing call graph pdf: {}", e.getMessage());
         }
     }
 
@@ -283,5 +393,112 @@ public class SlicePrinter {
             }
         }
         return String.valueOf(lineNo);
+    }
+
+    private static String formatLocation(StatementInstance stmt) {
+        String sourceFile = stmt.getJavaSourceFile();
+        if (sourceFile == null) {
+            sourceFile = "unknown";
+        } else {
+            sourceFile = new File(sourceFile).getName();
+        }
+        int line = stmt.getJavaSourceLineNo();
+        if (line <= 0) {
+            line = stmt.getLineNo();
+        }
+        return sourceFile + ":" + line;
+    }
+
+    private static String formatThreadId(Long threadId) {
+        if (threadId == null) {
+            return "T?";
+        }
+        return "T" + threadId;
+    }
+
+    private static final class CallGraphNode {
+        private final String key;
+        private final String nodeId;
+        private final String methodSignature;
+        private final String location;
+        private final String threadLabel;
+
+        private CallGraphNode(String key, StatementInstance stmt) {
+            this.key = key;
+            this.nodeId = "cg_" + Integer.toHexString(key.hashCode());
+            this.methodSignature = stmt.getMethod().getSignature();
+            this.location = formatLocation(stmt);
+            this.threadLabel = formatThreadId(stmt.getThreadID());
+        }
+
+        static CallGraphNode from(StatementInstance stmt) {
+            return new CallGraphNode(createKey(stmt), stmt);
+        }
+
+        static String createKey(StatementInstance stmt) {
+            Long threadId = stmt.getThreadID();
+            String tid = threadId == null ? "null" : threadId.toString();
+            return tid + "|" + stmt.getMethod().getSignature();
+        }
+
+        String getNodeId() {
+            return nodeId;
+        }
+
+        String getGraphLabel() {
+            return methodSignature + "\n" + location + "\n[" + threadLabel + "]";
+        }
+
+        String getLogLabel() {
+            return methodSignature + " @ " + location + " [" + threadLabel + "]";
+        }
+
+        String getKey() {
+            return key;
+        }
+    }
+
+    private static final class CallGraphEdge {
+        private final CallGraphNode source;
+        private final CallGraphNode target;
+        private final LinkedHashSet<String> callSites = new LinkedHashSet<>();
+
+        private CallGraphEdge(CallGraphNode source, CallGraphNode target) {
+            this.source = source;
+            this.target = target;
+        }
+
+        static String createKey(CallGraphNode source, CallGraphNode target) {
+            return source.getKey() + "->" + target.getKey();
+        }
+
+        void addCallSite(StatementInstance stmt) {
+            callSites.add(formatLocation(stmt));
+        }
+
+        String toLogString() {
+            StringBuilder sb = new StringBuilder();
+            sb.append(source.getLogLabel()).append(" --> ").append(target.getLogLabel());
+            if (!callSites.isEmpty()) {
+                sb.append(" | call-sites: ");
+                sb.append(String.join(", ", callSites));
+            }
+            return sb.toString();
+        }
+
+        String getEdgeLabel() {
+            if (callSites.isEmpty()) {
+                return "";
+            }
+            return "call-sites: " + callSites.stream().collect(Collectors.joining("\n"));
+        }
+
+        CallGraphNode getSource() {
+            return source;
+        }
+
+        CallGraphNode getTarget() {
+            return target;
+        }
     }
 }

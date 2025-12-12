@@ -1,0 +1,199 @@
+public class Main extends java.lang.Object
+{
+    static final boolean $assertionsDisabled;
+
+    public void <init>()
+    {
+        Main l0;
+
+        l0 := @this: Main;
+
+        specialinvoke l0.<java.lang.Object: void <init>()>();
+
+        return;
+    }
+
+    public static void sort(java.lang.Integer[])
+    {
+        java.lang.Integer $stack8, $stack25, $stack38, l2, l3, l4;
+        int $stack7, $stack10, $stack11, $stack12, $stack13, $stack15, $stack16, $stack17, $stack18, $stack19, $stack20, $stack24, $stack26, $stack27, $stack35, $stack36, $stack37, $stack39, $stack40;
+        java.lang.Integer[] l0;
+
+        l0 := @parameter0: java.lang.Integer[];
+
+        $stack7 = lengthof l0;
+
+        $stack8 = staticinvoke <java.lang.Integer: java.lang.Integer valueOf(int)>($stack7);
+
+        l2 = staticinvoke <java.lang.Integer: java.lang.Integer valueOf(int)>(1);
+
+     label1:
+        $stack10 = virtualinvoke l2.<java.lang.Integer: int intValue()>();
+
+        $stack11 = virtualinvoke $stack8.<java.lang.Integer: int intValue()>();
+
+        if $stack10 >= $stack11 goto label4;
+
+        $stack12 = virtualinvoke l2.<java.lang.Integer: int intValue()>();
+
+        $stack13 = $stack12 - 1;
+
+        l3 = staticinvoke <java.lang.Integer: java.lang.Integer valueOf(int)>($stack13);
+
+        $stack15 = virtualinvoke l2.<java.lang.Integer: int intValue()>();
+
+        l4 = l0[$stack15];
+
+     label2:
+        $stack16 = virtualinvoke l3.<java.lang.Integer: int intValue()>();
+
+        if $stack16 < 0 goto label3;
+
+        $stack24 = virtualinvoke l3.<java.lang.Integer: int intValue()>();
+
+        $stack25 = l0[$stack24];
+
+        $stack26 = virtualinvoke $stack25.<java.lang.Integer: int intValue()>();
+
+        $stack27 = virtualinvoke l4.<java.lang.Integer: int intValue()>();
+
+        if $stack26 <= $stack27 goto label3;
+
+        $stack35 = virtualinvoke l3.<java.lang.Integer: int intValue()>();
+
+        $stack36 = $stack35 + 1;
+
+        $stack37 = virtualinvoke l3.<java.lang.Integer: int intValue()>();
+
+        $stack38 = l0[$stack37];
+
+        l0[$stack36] = $stack38;
+
+        $stack39 = virtualinvoke l3.<java.lang.Integer: int intValue()>();
+
+        $stack40 = $stack39 - 1;
+
+        l3 = staticinvoke <java.lang.Integer: java.lang.Integer valueOf(int)>($stack40);
+
+        goto label2;
+
+     label3:
+        $stack17 = virtualinvoke l3.<java.lang.Integer: int intValue()>();
+
+        $stack18 = $stack17 + 1;
+
+        l0[$stack18] = l4;
+
+        $stack19 = virtualinvoke l2.<java.lang.Integer: int intValue()>();
+
+        $stack20 = $stack19 + 1;
+
+        l2 = staticinvoke <java.lang.Integer: java.lang.Integer valueOf(int)>($stack20);
+
+        goto label1;
+
+     label4:
+        return;
+    }
+
+    public static void main(java.lang.String[])
+    {
+        java.lang.String[] l0;
+        java.lang.AssertionError $stack25;
+        java.lang.Integer $stack8, $stack17, l3;
+        int $stack7, $stack9, $stack11, $stack12, $stack13, $stack14, $stack15, $stack16, $stack18, $stack19;
+        java.lang.String $stack6;
+        boolean $stack24;
+        java.lang.Exception $stack23;
+        java.lang.Integer[] l2;
+
+        l0 := @parameter0: java.lang.String[];
+
+        $stack6 = l0[0];
+
+        $stack7 = staticinvoke <java.lang.Integer: int parseInt(java.lang.String)>($stack6);
+
+        $stack8 = staticinvoke <java.lang.Integer: java.lang.Integer valueOf(int)>($stack7);
+
+        $stack9 = virtualinvoke $stack8.<java.lang.Integer: int intValue()>();
+
+        l2 = newarray (java.lang.Integer)[$stack9];
+
+        l3 = staticinvoke <java.lang.Integer: java.lang.Integer valueOf(int)>(0);
+
+     label1:
+        $stack11 = virtualinvoke l3.<java.lang.Integer: int intValue()>();
+
+        $stack12 = virtualinvoke $stack8.<java.lang.Integer: int intValue()>();
+
+        if $stack11 >= $stack12 goto label2;
+
+        $stack13 = virtualinvoke l3.<java.lang.Integer: int intValue()>();
+
+        $stack14 = virtualinvoke $stack8.<java.lang.Integer: int intValue()>();
+
+        $stack15 = virtualinvoke l3.<java.lang.Integer: int intValue()>();
+
+        $stack16 = $stack14 - $stack15;
+
+        $stack17 = staticinvoke <java.lang.Integer: java.lang.Integer valueOf(int)>($stack16);
+
+        l2[$stack13] = $stack17;
+
+        $stack18 = virtualinvoke l3.<java.lang.Integer: int intValue()>();
+
+        $stack19 = $stack18 + 1;
+
+        l3 = staticinvoke <java.lang.Integer: java.lang.Integer valueOf(int)>($stack19);
+
+        goto label1;
+
+     label2:
+        staticinvoke <Main: void sort(java.lang.Integer[])>(l2);
+
+     label3:
+        goto label5;
+
+     label4:
+        $stack23 := @caughtexception;
+
+        $stack24 = <Main: boolean $assertionsDisabled>;
+
+        if $stack24 != 0 goto label5;
+
+        $stack25 = new java.lang.AssertionError;
+
+        specialinvoke $stack25.<java.lang.AssertionError: void <init>()>();
+
+        throw $stack25;
+
+     label5:
+        return;
+
+        catch java.lang.Exception from label2 to label3 with label4;
+    }
+
+    static void <clinit>()
+    {
+        java.lang.Class $stack0;
+        boolean $stack1, $stack2;
+
+        $stack0 = class "LMain;";
+
+        $stack1 = virtualinvoke $stack0.<java.lang.Class: boolean desiredAssertionStatus()>();
+
+        if $stack1 != 0 goto label1;
+
+        $stack2 = 1;
+
+        goto label2;
+
+     label1:
+        $stack2 = 0;
+
+     label2:
+        <Main: boolean $assertionsDisabled> = $stack2;
+
+        return;
+    }
+}

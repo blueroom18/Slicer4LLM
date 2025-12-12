@@ -1,0 +1,34 @@
+class Producer extends java.lang.Object implements java.lang.Runnable
+{
+    Message message;
+
+    void <init>(Message)
+    {
+        Producer this;
+        Message message;
+
+        this := @this: Producer;
+
+        message := @parameter0: Message;
+
+        specialinvoke this.<java.lang.Object: void <init>()>();
+
+        this.<Producer: Message message> = message;
+
+        return;
+    }
+
+    public void run()
+    {
+        Producer this;
+        Message $stack1;
+
+        this := @this: Producer;
+
+        $stack1 = this.<Producer: Message message>;
+
+        $stack1.<Message: java.lang.String contents> = "Hi there!";
+
+        return;
+    }
+}

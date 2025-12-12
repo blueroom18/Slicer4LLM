@@ -1,0 +1,23 @@
+Bench:4    1    0:$stack7 = new Message
+Bench:4    1    1:specialinvoke $stack7.<Message: void <init>()>()
+Message:47    1    2:specialinvoke this.<java.lang.Object: void <init>()>()
+Bench:6    1    9:$stack9 = new Consumer
+Bench:6    1    10:specialinvoke $stack9.<Consumer: void <init>(Message)>($stack7)
+Consumer:35    1    11:specialinvoke this.<java.lang.Object: void <init>()>()
+Consumer:36    1    12:this.<Consumer: Message message> = message
+Bench:8    1    16:$stack11 = new java.lang.Thread
+Bench:8    1    17:specialinvoke $stack11.<java.lang.Thread: void <init>(java.lang.Runnable)>($stack9)
+Bench:12    1    20:virtualinvoke $stack11.<java.lang.Thread: void run()>()
+Producer:28    1    23:$stack1.<Message: java.lang.String contents> = "Hi there!"
+Consumer:40    1    25:$stack1 = new java.lang.StringBuilder
+Consumer:40    1    26:specialinvoke $stack1.<java.lang.StringBuilder: void <init>()>()
+Consumer:40    1    27:$stack2 = virtualinvoke $stack1.<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>("Received: ")
+Consumer:40    1    29:$stack4 = $stack3.<Message: java.lang.String contents>
+Consumer:40    1    30:$stack5 = virtualinvoke $stack2.<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>($stack4)
+Consumer:40    1    31:$stack6 = virtualinvoke $stack5.<java.lang.StringBuilder: java.lang.String toString()>()
+Consumer:40    1    32:this.<Consumer: java.lang.String processed> = $stack6
+Bench:14    1    34:$stack12 = <java.lang.System: java.io.PrintStream out>
+Bench:14    1    35:$stack13 = virtualinvoke $stack9.<Consumer: java.lang.String getProcessed()>()
+Consumer:43    1    36:$stack1 = this.<Consumer: java.lang.String processed>
+Consumer:43    1    37:return $stack1
+Bench:14    1    38:virtualinvoke $stack12.<java.io.PrintStream: void println(java.lang.String)>($stack13)

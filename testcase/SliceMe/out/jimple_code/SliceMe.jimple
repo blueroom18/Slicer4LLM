@@ -1,0 +1,83 @@
+public class SliceMe extends java.lang.Object
+{
+
+    public void <init>()
+    {
+        SliceMe this;
+
+        this := @this: SliceMe;
+
+        specialinvoke this.<java.lang.Object: void <init>()>();
+
+        return;
+    }
+
+    public static void main(java.lang.String[])
+    {
+        java.io.PrintStream $stack4;
+        int[] parsed;
+        int $stack2, $stack3;
+        java.lang.String[] args;
+
+        args := @parameter0: java.lang.String[];
+
+        $stack2 = lengthof args;
+
+        if $stack2 <= 0 goto label1;
+
+        parsed = staticinvoke <SliceMe: int[] parse(java.lang.String[])>(args);
+
+        goto label2;
+
+     label1:
+        parsed = null;
+
+     label2:
+        $stack4 = <java.lang.System: java.io.PrintStream out>;
+
+        $stack3 = lengthof parsed;
+
+        virtualinvoke $stack4.<java.io.PrintStream: void println(int)>($stack3);
+
+        return;
+    }
+
+    private static int[] parse(java.lang.String[])
+    {
+        java.lang.String[] str;
+        char $stack7;
+        int[] arr;
+        int $stack5, $stack6, $stack8, i, $i0;
+        java.lang.String $stack4;
+
+        str := @parameter0: java.lang.String[];
+
+        $stack4 = staticinvoke <java.lang.String: java.lang.String join(java.lang.CharSequence,java.lang.CharSequence[])>(", ", str);
+
+        $stack5 = virtualinvoke $stack4.<java.lang.String: int length()>();
+
+        arr = newarray (int)[$stack5];
+
+        i = 0;
+
+     label1:
+        $stack6 = virtualinvoke $stack4.<java.lang.String: int length()>();
+
+        if i >= $stack6 goto label2;
+
+        $stack7 = virtualinvoke $stack4.<java.lang.String: char charAt(int)>(i);
+
+        $i0 = (int) $stack7;
+
+        $stack8 = $i0 - 48;
+
+        arr[i] = $stack8;
+
+        i = i + 1;
+
+        goto label1;
+
+     label2:
+        return arr;
+    }
+}
